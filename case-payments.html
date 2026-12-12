@@ -34,7 +34,7 @@
 
   <section id="s2"><details class="fold"><summary><h2><span>02</span>The problem</h2></summary><div class="reading">
    <div class="callout bad">There was a replay gap: one valid subscription could unlock premium on <b>more than one account</b>.</div>
-   <p>Three providers each have their own purchase format, their own notifications and their own idea of a transaction. Checkout also failed for five currencies that the existing Stripe integration could not charge. Over time our records had also drifted away from what Google Play said had been bought.</p>
+   <p>Three providers each have their own purchase format, their own notifications and their own idea of a transaction. Checkout also failed for five currencies that our existing integration did not support. Over time our records had also drifted away from what Google Play said had been bought.</p>
   </div></details></section>
 
   <section id="s3"><details class="fold"><summary><h2><span>03</span>Requirements &amp; constraints</h2></summary><div class="reading">
@@ -118,7 +118,7 @@
   <section id="s10"><details class="fold"><summary><h2><span>10</span>Results &amp; lessons</h2></summary><div class="reading">
    <div class="two">
     <div class="card"><b style="font-size:26px;color:var(--y)">Closed</b><p style="color:var(--mut);margin:4px 0 0">The replay gap: one subscription no longer unlocks multiple accounts.</p></div>
-    <div class="card"><b style="font-size:26px;color:var(--y)">5</b><p style="color:var(--mut);margin:4px 0 0">Currencies restored at checkout, through conversion to USD.</p></div>
+    <div class="card"><b style="font-size:26px;color:var(--y)">5</b><p style="color:var(--mut);margin:4px 0 0">Restored checkout for five previously unsupported currencies through custom multi-currency pricing in the existing integration. Prices are converted and charged in USD.</p></div>
     <div class="card"><b style="font-size:26px;color:var(--y)">30 + 14</b><p style="color:var(--mut);margin:4px 0 0">Missing transactions recovered + mispriced ones corrected.</p></div>
     <div class="card"><b style="font-size:26px;color:var(--y)">43,000+</b><p style="color:var(--mut);margin:4px 0 0">User recordings migrated to the new platform.</p></div>
    </div>

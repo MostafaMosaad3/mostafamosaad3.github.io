@@ -40,7 +40,8 @@ table.t{display:block;overflow:auto;overflow-wrap:normal}
 @media(max-width:900px){.weeks+.fold{grid-column:auto}.hero .grid{gap:30px}.arch{width:min(100%,520px);margin:auto}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{min-width:0}.cs-body{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){
 #highlights .hl,.sk,.exp,.content,.case,.hl,.two,.hero .grid{grid-template-columns:minmax(0,1fr)}
-#highlights h3{min-height:0}
+#highlights h3{min-height:2.9em}
+@media(max-width:650px){#highlights h3{min-height:0}.hl .num{font-size:26px;word-spacing:-2px}.hl .num .u{font-size:13.5px}}
 .wrap{padding-inline:16px}
 .facts>div{padding:0 12px}.facts b{font-size:16px}.facts span{font-size:12px}
 .hero .title{font-size:13px}.hero p.lead{font-size:16px}
@@ -140,3 +141,12 @@ nav .wrap>.btn{margin-bottom:10px}
 @media(max-width:650px){.lead-1{font-size:18px}}
 @media(min-width:960px) and (max-width:1120px){nav ul{gap:10px}nav .wrap{gap:10px}}
 article .fold summary h2 span{flex:none;white-space:nowrap}
+.sk>div:last-child:nth-child(3n+1){grid-column:1/-1}
+.hl .num{font-size:30px;line-height:1.2;min-height:36px;white-space:nowrap}
+.hl .num .u{font-size:15px;font-weight:600}
+.weeks .ar a{unicode-bidi:isolate;color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c-p) 45%,transparent);text-underline-offset:5px}
+.weeks .ar a:hover{color:var(--c-p)}
+#highlights h3{min-height:2.9em}
+@media(max-width:650px){#highlights h3{min-height:0}.hl .num{font-size:26px;word-spacing:-2px}.hl .num .u{font-size:13.5px}}
+@media(min-width:961px) and (max-width:1200px){#highlights .card{padding:22px 18px}.hl .num{font-size:24px;word-spacing:-2px}.hl .num .u{font-size:13px}}
+@media(max-width:350px){#highlights .card{padding:20px 16px}.hl .num{font-size:23px;word-spacing:-3px}.hl .num .u{font-size:12.5px}}

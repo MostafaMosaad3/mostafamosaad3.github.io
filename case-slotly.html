@@ -80,26 +80,29 @@ DB::<span class="k">transaction</span>(<span class="k">function</span> () <span 
   </div></details></section>
 
   <section id="s5"><details class="fold"><summary><h2><span>05</span>Architecture &amp; design</h2></summary><div class="reading">
-   <p>The fix is to lock something that <b>always exists</b>: the staff member's row. Every booking for that person takes the same lock first, so they happen one at a time.</p>
+   <p>The fix is to lock something that <b>always exists</b>: the staff member's row. <b>Every path that creates a booking must take this same lock before it checks availability</b>, so bookings for one person happen one at a time.</p>
    <ol>
-    <li>Lock the staff record.</li>
-    <li>Check for overlapping bookings.</li>
-    <li>Create the booking hold.</li>
-    <li>Commit the transaction, which releases the lock.</li>
+    <li>Start a database transaction.</li>
+    <li>Lock the staff row with <code>lockForUpdate()</code>.</li>
+    <li>Check for overlapping active bookings.</li>
+    <li>Create the temporary booking hold.</li>
+    <li>Commit, which releases the lock.</li>
    </ol>
-   <pre class="code">DB::<span class="k">transaction</span>(<span class="k">function</span> () <span class="k">use</span> ($staff, $start, $end) {
-    <span class="c">// 1. lock the staff row; a second request for this person waits here</span>
+   <pre class="code"><span class="c">// 1. start the transaction</span>
+DB::<span class="k">transaction</span>(<span class="k">function</span> () <span class="k">use</span> ($staff, $start, $end) {
+    <span class="c">// 2. lock the staff row; a second request for this person waits here</span>
     <span class="y">Staff::whereKey($staff->id)->lockForUpdate()->first();</span>
 
-    <span class="c">// 2. check overlaps with a locking read, so it sees the latest committed data</span>
+    <span class="c">// 3. check active overlaps with a locking read, so it sees the latest committed data</span>
     $taken = Booking::<span class="k">overlapping</span>($staff->id, $start, $end)
         -><span class="k">lockForUpdate</span>()-><span class="k">exists</span>();
     <span class="k">if</span> ($taken) <span class="k">throw new</span> SlotTaken($staff->id, $start);
 
-    <span class="c">// 3. hold the slot while the customer pays</span>
+    <span class="c">// 4. hold the slot while the customer pays</span>
     <span class="k">return</span> Booking::<span class="k">create</span>([..., <span class="s">'status'</span> => <span class="s">'held'</span>,
         <span class="s">'hold_expires_at'</span> => now()-><span class="k">addMinutes</span>(<span class="s">10</span>)]);
-}, attempts: <span class="s">3</span>); <span class="c">// 4. commit; retried if MySQL reports a deadlock</span></pre>
+}, attempts: <span class="s">3</span>); <span class="c">// 5. commit; retried if MySQL reports a deadlock</span></pre>
+   <p>In the repository, holding, booking, moving and cancelling all use one shared lock helper. Moving a booking between two people needs two staff rows, so the helper always locks them in ascending ID order and the two requests can't deadlock on each other.</p>
    <p>This is a shortened version of the code in the repository. The call to the payment provider happens later, outside this transaction, so a slow provider never keeps the staff row locked.</p>
    <figure class="fig">
     <svg viewBox="0 0 720 150" font-family="JetBrains Mono, monospace" font-size="12" role="img" aria-label="Booking states: held becomes confirmed when paid, or released when it expires. Confirmed becomes completed or cancelled.">
@@ -138,7 +141,7 @@ DB::<span class="k">transaction</span>(<span class="k">function</span> () <span 
 <span class="k">outbox_messages</span>   uuid, type, payload, published_at, attempts</pre>
    <ul>
     <li>The index on <code>(staff_id, starts_at)</code> keeps the overlap check fast. The check also has a maximum booking length, so MySQL reads a short range instead of the staff member's whole history.</li>
-    <li>MySQL has no constraint that forbids overlapping time ranges. The staff-row lock does that job, so every write path has to take it.</li>
+    <li>MySQL has no constraint that forbids overlapping time ranges. The staff-row lock does that job, so every path that creates or moves a booking has to take it before it checks availability. A path that skips it could still double-book.</li>
     <li>The booking feed uses keyset pagination, so deep pages don't make MySQL read and throw away thousands of rows.</li>
     <li>It is one shared database. Services, staff, customers and bookings all carry a <code>tenant_id</code>.</li>
    </ul>
