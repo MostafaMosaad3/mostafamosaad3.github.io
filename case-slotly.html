@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slotly Booking Concurrency — Mostafa Mosaad</title>
+<meta name="description" content="A booking platform that prevents double-booking: row locks, idempotency keys, a webhook inbox and a transactional outbox in Laravel and MySQL.">
+<meta property="og:type" content="website"><meta property="og:title" content="Slotly Booking Concurrency — Mostafa Mosaad"><meta property="og:description" content="A booking platform that prevents double-booking: row locks, idempotency keys, a webhook inbox and a transactional outbox in Laravel and MySQL."><meta property="og:image" content="https://mostafamosaad3.github.io/assets/preview.jpg"><meta property="og:url" content="https://mostafamosaad3.github.io/case-slotly.html"><link rel="canonical" href="https://mostafamosaad3.github.io/case-slotly.html"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg"><link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/theme.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/roles.css">
+<script defer src="assets/folds.js"></script>
+</head><body>
+<nav><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FBBF24"/><path d="M9 23V9.5L16 17.5L23 9.5V23" fill="none" stroke="#07090D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mostafa <b>Mosaad</b></span></a><a class="btn sm" href="index.html#cases">← All case studies</a></div></nav>
+
+<header class="cs-hero"><div class="wrap">
+ <span class="badge pers">Personal project · core booking engine built</span>
+ <h1>Slotly: booking without <em>double-booking</em></h1>
+ <p>A multi-tenant booking and subscription platform for clinics, coaches and tutors. I'm building it to study, in depth, the parts of backend work that are easy to get wrong: concurrency, payments and time.</p>
+ <div class="meta-grid">
+  <div><span class="label">Type</span><b>Personal project</b></div>
+  <div><span class="label">Status</span><b>Core built · Stripe &amp; deploy next</b></div>
+  <div><span class="label">Stack</span><b>Laravel 12 · MySQL 8 · Redis</b></div>
+  <div><span class="label">Output</span><b><a href="https://github.com/MostafaMosaad3/slotly/tree/feat/week-04-boundaries" target="_blank" rel="noopener">Code on GitHub</a> · ADRs</b></div>
+ </div>
+</div></header>
+
+<div class="wrap cs-body">
+ <aside class="toc">
+  <a href="#s1">Overview</a><a href="#s2">Problem</a><a href="#s3">Constraints</a><a href="#s4">First approach</a><a href="#s5">Architecture</a><a href="#s6">Decisions</a><a href="#s7">Database</a><a href="#s8">Failure cases</a><a href="#s9">Testing</a><a href="#s10">Lessons</a>
+ </aside>
+ <article>
+  <section id="s1"><details class="fold" open><summary><h2><span>01</span>Overview</h2></summary><div class="reading">
+   <p>Businesses (tenants) publish services and staff availability, and customers book and pay for a slot. I wrote the design down before the code: the README, the domain model and an Architecture Decision Record for each hard choice.</p>
+   <p><b>Built so far:</b></p>
+   <ul>
+    <li>Double-booking prevention: staff rows locked in a fixed order, bounded overlap checks, deadlock retry, and race-condition tests.</li>
+    <li>Indexes measured with query plans on a 1.5M-booking dataset, and a keyset bookings feed instead of offset paging.</li>
+    <li>Idempotency-Key on booking creation, completed inside the booking transaction.</li>
+    <li>Signed payment webhooks processed exactly once through an inbox, a transactional outbox, and refund compensation.</li>
+    <li>Expiring slot holds with delayed jobs and a sweeper, after-commit confirmation jobs, and reminders that survive reschedules.</li>
+   </ul>
+   <p><b>Next:</b> Stripe, timezones and DST, real-time updates, Docker and deployment.</p>
+   <div class="callout">This is a personal learning project, not production work. It shows how I reason about these problems. The production experience is in the other two case studies.</div>
+  </div></details></section>
+
+  <section id="s2"><details class="fold"><summary><h2><span>02</span>The problem</h2></summary><div class="reading">
+   <p>Two customers open the same calendar and click the same 10:00 slot within a few milliseconds. Both requests check that the slot is free, both see that it is, and both insert a booking. Now two people have paid for one appointment.</p>
+  </div></details></section>
+
+  <section id="s3"><details class="fold"><summary><h2><span>03</span>Requirements &amp; constraints</h2></summary><div class="reading">
+   <ul>
+    <li>Exactly one booking per staff member per slot, under any concurrency.</li>
+    <li>A slot is <b>held</b> for a few minutes while the customer pays, and released if they don't.</li>
+    <li>Stripe events must be verified, processed exactly once and safe to receive late or out of order.</li>
+    <li>Times must be correct in every timezone, including daylight-saving changes.</li>
+    <li>One tenant must never see another tenant's data.</li>
+   </ul>
+  </div></details></section>
+
+  <section id="s4"><details class="fold"><summary><h2><span>04</span>Initial approach and why it fails</h2></summary><div class="reading">
+   <pre class="code"><span class="c">// looks correct, passes every single-user test</span>
+DB::<span class="k">transaction</span>(<span class="k">function</span> () <span class="k">use</span> ($slot) {
+    <span class="k">if</span> (Booking::<span class="k">where</span>(<span class="s">'slot_id'</span>, $slot->id)-><span class="k">exists</span>()) {
+        <span class="k">throw new</span> SlotTaken;
+    }
+    Booking::<span class="k">create</span>([...]);   <span class="c">// ← both requests reach this line</span>
+});</pre>
+   <div class="callout bad">A transaction alone doesn't stop this. Under InnoDB's default isolation, a plain <code>SELECT</code> doesn't lock anything, so both transactions read "free" and both insert.</div>
+   <figure class="fig">
+    <svg viewBox="0 0 720 210" font-family="JetBrains Mono, monospace" font-size="12">
+     <g fill="var(--c-mut)"><text x="10" y="40">Request A</text><text x="10" y="140">Request B</text></g>
+     <g stroke="var(--c-line)"><line x1="100" y1="35" x2="710" y2="35"/><line x1="100" y1="135" x2="710" y2="135"/></g>
+     <g fill="var(--c-card)" stroke="var(--c-line)"><rect x="130" y="18" width="150" height="34" rx="6"/><rect x="420" y="18" width="150" height="34" rx="6" stroke="var(--c-s)"/>
+      <rect x="170" y="118" width="150" height="34" rx="6"/><rect x="460" y="118" width="150" height="34" rx="6" stroke="var(--c-s)"/></g>
+     <g fill="var(--c-txt)" text-anchor="middle"><text x="205" y="40">check → free</text><text x="495" y="40">INSERT ✓</text><text x="245" y="140">check → free</text><text x="535" y="140">INSERT ✓</text></g>
+     <text x="360" y="195" fill="var(--c-s)" text-anchor="middle">both checks ran before either insert → two bookings</text>
+    </svg>
+    <figcaption>The bug lives in the gap between the check and the insert.</figcaption>
+   </figure>
+  </div></details></section>
+
+  <section id="s5"><details class="fold"><summary><h2><span>05</span>Architecture &amp; design</h2></summary><div class="reading">
+   <p>The rule I designed around: <b>the database is the referee, not an if-statement.</b></p>
+   <pre class="code">DB::<span class="k">transaction</span>(<span class="k">function</span> () <span class="k">use</span> ($staff, $start, $end) {
+    <span class="c">// 1. lock the staff member's slot range; a second request waits here</span>
+    $clash = Booking::<span class="k">where</span>(<span class="s">'staff_id'</span>, $staff->id)
+        -><span class="k">active</span>()-><span class="k">overlapping</span>($start, $end)
+        -><span class="y">lockForUpdate()</span>-><span class="k">exists</span>();
+
+    <span class="k">if</span> ($clash) <span class="k">throw new</span> SlotTaken;   <span class="c">// the 2nd request sees the 1st one's row</span>
+
+    <span class="c">// 2. create a short-lived hold while the customer pays</span>
+    Booking::<span class="k">create</span>([..., <span class="s">'status'</span> => <span class="s">'held'</span>, <span class="s">'expires_at'</span> => now()-><span class="k">addMinutes</span>(<span class="s">10</span>)]);
+});
+<span class="c">// 3. charge OUTSIDE the transaction, so a retried transaction can never charge twice</span></pre>
+   <figure class="fig">
+    <svg viewBox="0 0 720 120" font-family="JetBrains Mono, monospace" font-size="12">
+     <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--c-mut)"/></marker></defs>
+     <g fill="var(--c-card)" stroke="var(--c-line)"><rect x="10" y="40" width="100" height="36" rx="6" stroke="var(--c-p)"/><rect x="190" y="40" width="120" height="36" rx="6"/><rect x="390" y="40" width="120" height="36" rx="6"/><rect x="590" y="40" width="120" height="36" rx="6"/></g>
+     <g fill="var(--c-txt)" text-anchor="middle"><text x="60" y="63" fill="var(--c-p)">held</text><text x="250" y="63">confirmed</text><text x="450" y="63">cancelled</text><text x="650" y="63">refunded</text></g>
+     <g stroke="var(--c-mut)" fill="none" marker-end="url(#m)"><path d="M110 58 L188 58"/><path d="M310 58 L388 58"/><path d="M510 58 L588 58"/><path d="M60 76 Q60 108 140 108 L170 108"/></g>
+     <g fill="var(--c-mut)" font-size="10" text-anchor="middle"><text x="150" y="32">paid</text><text x="350" y="32">in policy</text><text x="550" y="32">refund job</text><text x="184" y="112" text-anchor="start">expired → released</text></g>
+    </svg>
+    <figcaption>Booking lifecycle: a hold either becomes a confirmed booking or expires and frees the slot.</figcaption>
+   </figure>
+  </div></details></section>
+
+  <section id="s6"><details class="fold"><summary><h2><span>06</span>Engineering decisions &amp; trade-offs</h2></summary><div class="reading">
+   <table class="t">
+    <tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr>
+    <tr><td><code>SELECT … FOR UPDATE</code></td><td>Turns check-then-insert into one decision that requests take in turn.</td><td>Requests for the same staff member wait in line. Lock order matters, or you get deadlocks.</td></tr>
+    <tr><td>Unique constraint as a backstop</td><td>If the app logic ever has a bug, the database still refuses a duplicate.</td><td>MySQL has no exclusion constraint for overlapping ranges, so it can only guard exact slots.</td></tr>
+    <tr><td>Short holds, not instant bookings</td><td>Payment takes time, and the slot shouldn't be sold twice during it.</td><td>A scheduler has to expire holds that are never paid.</td></tr>
+    <tr><td>UTC storage + IANA zones</td><td><code>Africa/Cairo</code> knows DST rules, but a fixed <code>+02:00</code> offset doesn't.</td><td>Conversion only at the edges, which needs discipline everywhere.</td></tr>
+    <tr><td>Charge outside the transaction</td><td>A retried DB transaction must never mean a second charge.</td><td>Needs a clear state machine to handle "paid but not confirmed".</td></tr>
+   </table>
+  </div></details></section>
+
+  <section id="s7"><details class="fold"><summary><h2><span>07</span>Database design</h2></summary><div class="reading">
+   <pre class="code"><span class="k">bookings</span>
+  id, tenant_id, staff_id, service_id, customer_id
+  starts_at, ends_at          <span class="c">-- UTC</span>
+  status                      <span class="c">-- held | confirmed | cancelled | refunded | ...</span>
+  expires_at                  <span class="c">-- for holds</span>
+  <span class="y">INDEX (staff_id, starts_at)</span> <span class="c">-- the overlap check + the lock both use it</span>
+
+<span class="k">working_hours</span>  staff_id, weekday, start_local, end_local   <span class="c">-- stored in the tenant's local time</span>
+<span class="k">stripe_events</span>  id (PK = Stripe event id), type, processed_at  <span class="c">-- webhook idempotency</span></pre>
+   <ul>
+    <li>The index on <code>(staff_id, starts_at)</code> matters twice: it keeps the check fast, and it limits <code>FOR UPDATE</code> to the matching rows. Without it, InnoDB would lock far more rows than needed.</li>
+    <li>Working hours are stored in the tenant's local time, because "9 to 5" means 9 to 5 local on both sides of a DST change.</li>
+    <li>Slot lists use keyset pagination, so a calendar page doesn't make MySQL read and throw away thousands of rows.</li>
+   </ul>
+  </div></details></section>
+
+  <section id="s8"><details class="fold"><summary><h2><span>08</span>Failure scenarios &amp; edge cases</h2></summary><div class="reading">
+   <table class="t">
+    <tr><th>Scenario</th><th>Design answer</th></tr>
+    <tr><td>Two requests, same slot, same millisecond</td><td>Row lock, so the second waits, re-checks and gets "just taken".</td></tr>
+    <tr><td>Customer sees a stale list</td><td>The list is only a hint. The locked check at booking time decides.</td></tr>
+    <tr><td>Payment succeeds but the hold already expired</td><td>The state machine refuses to confirm, and the payment is refunded.</td></tr>
+    <tr><td>Stripe webhook arrives twice or late</td><td>Stored by event ID and applied against the current state, so an old event can't undo a newer one.</td></tr>
+    <tr><td>DST night: the skipped and repeated hour</td><td>Slots are generated in local time and converted with IANA rules, with tests for both nights.</td></tr>
+    <tr><td>Doctor in Cairo, patient in Riyadh</td><td>Stored in UTC and shown in each viewer's own zone.</td></tr>
+   </table>
+  </div></details></section>
+
+  <section id="s9"><details class="fold"><summary><h2><span>09</span>Testing strategy</h2></summary><div class="reading">
+   <ul>
+    <li><b>Concurrency test:</b> fire parallel booking requests at the same slot and assert that exactly one succeeds.</li>
+    <li><b>DST tests:</b> the skipped hour and the repeated hour, for real zones.</li>
+    <li><b>Webhook tests:</b> duplicate, late and out-of-order events.</li>
+    <li><b>Tenant isolation tests:</b> reading or writing another tenant's records must fail.</li>
+    <li>Pest, Larastan and Pint run in GitHub Actions.</li>
+   </ul>
+  </div></details></section>
+
+  <section id="s10"><details class="fold"><summary><h2><span>10</span>Lessons so far</h2></summary><div class="reading">
+   <ul>
+    <li><b>An <code>if</code> can't protect shared state.</b> A lock or a constraint can.</li>
+    <li><b>A transaction is not a lock.</b> That one was the most surprising for readers of the series.</li>
+    <li><b>Store time in UTC, but store rules in local time.</b></li>
+    <li><b>Explaining a concept publicly is the best test of whether I understand it.</b> Every week of the series came from this design.</li>
+   </ul>
+   <div class="row"><a class="btn p" href="index.html#content">See the Arabic series</a></div>
+  </div></details></section>
+  <div class="next"><a class="btn" href="case-operations.html">← Retail operations</a><a class="btn" href="index.html">Back home</a></div>
+ </article>
+</div>
+<footer>© 2026 Mostafa Mosaad</footer>
+<script src="assets/motion.js" defer></script>
+</body></html>

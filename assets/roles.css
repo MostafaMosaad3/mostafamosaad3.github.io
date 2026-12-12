@@ -1,0 +1,63 @@
+/* Colors only: effects, hovers and motion come from the original files.
+   Primary = name, main buttons, key headings, links. Secondary = selected metrics, badges, small marks, diagram highlights. */
+:root{--bg:var(--c-bg);--bg2:var(--c-sec);--card:var(--c-card);--card2:var(--c-sec);--line:var(--c-line);--line2:var(--c-line);
+--h:var(--c-txt);--txt:var(--c-txt);--mut:var(--c-mut);--dim:var(--c-mut);--violet:var(--c-txt);--gold:var(--c-s);--r:var(--c-s);--g:var(--c-p);--b:var(--c-p);--t:var(--c-p);
+--y:var(--c-p);--y2:var(--c-p);--lite:color-mix(in srgb,var(--c-p) 55%,var(--c-s));--yg:linear-gradient(115deg,var(--lite),var(--c-p) 48%,var(--lite));--tg:linear-gradient(90deg,var(--lite),var(--c-p));--sh:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.35)}
+.hero,.cs-hero{background:var(--c-bg)}
+.hero h1,.cs-hero h1{color:var(--c-txt)}
+.hero h1 em,.cs-hero h1 em{background-image:linear-gradient(105deg,var(--c-p),var(--lite) 55%,var(--c-s))}
+section:nth-of-type(even){background-color:var(--c-sec)}article section:nth-of-type(even){background:none}
+nav,footer{border-color:var(--c-line)}
+nav ul a:hover{color:var(--c-txt)}nav ul a.act{color:var(--c-p)}
+.logo b,.more,.fold>summary{color:var(--c-p)}.fold>summary:hover{color:var(--c-txt)}
+.btn.p,.btn.p:hover{border-color:var(--c-p);color:var(--c-bg)}
+.btn:not(.p){color:var(--c-txt);border-color:var(--c-line)}
+.btn:not(.p):hover{border-color:var(--c-p);color:var(--c-txt)}
+.hero .title,.eyebrow,.label,.avail{color:var(--c-mut)}
+.avail:before,.eyebrow:before,.sk h4:before{background:var(--c-s)}.eyebrow:before{background:linear-gradient(90deg,var(--c-s),var(--c-p))}.eyebrow:after{color:var(--c-s)}
+.sk h4{color:var(--c-txt)}
+.arch{border-color:var(--c-line);background-color:var(--c-sec);background-image:radial-gradient(var(--c-line) 1px,transparent 1px)}
+.facts{background:var(--c-card)}
+.facts b,.facts>div:nth-child(even) b{color:var(--c-p)}.facts>div:nth-child(-n+2) b{color:var(--c-s)}
+#highlights .card{background:linear-gradient(145deg,color-mix(in srgb,var(--c-p) 6%,var(--c-card)),var(--c-card))}
+article .fold{background:linear-gradient(110deg,color-mix(in srgb,var(--c-p) 4%,var(--c-card)),var(--c-card))}
+article .fold[open]{background:linear-gradient(150deg,color-mix(in srgb,var(--c-p) 9%,var(--c-card)),var(--c-card) 55%)}
+article .fold[open]{border-color:color-mix(in srgb,var(--c-p) 45%,var(--c-line))}
+.hl .num,.hl .card:nth-child(even) .num{background:var(--yg);-webkit-background-clip:text;background-clip:text;color:transparent}
+#highlights .card:nth-child(3n+1) .num{background:none;color:var(--c-s)}
+.badge.prod,.badge.pt,.badge.pers,.repo .rh span{color:var(--c-s);border-color:color-mix(in srgb,var(--c-s) 35%,transparent);background:color-mix(in srgb,var(--c-s) 8%,transparent)}
+.chips i{color:var(--c-txt);border-color:var(--c-line);background:var(--c-sec)}
+.chips i:hover,.card .chips i:hover{color:var(--c-txt);border-color:var(--c-p);background:color-mix(in srgb,var(--c-p) 9%,transparent)}
+.tabs button.on b{color:var(--c-p)}
+.pts li:before{background:var(--c-mut)}
+.cs p:first-child b{color:var(--c-mut)}
+.repo .rh b{color:var(--c-txt)}
+.weeks .n{color:var(--c-mut);background:var(--c-sec)}
+.card:hover,.hl .card:hover,.case:hover,.vid:hover,.repo:hover{border-color:color-mix(in srgb,var(--c-p) 55%,var(--c-line))}
+.meta-grid b{color:var(--c-txt)}
+article .fold summary h2 span{color:var(--c-s)}
+article summary:hover h2{color:var(--c-p)}
+article .reading{border-color:var(--c-line)}
+.reading li b{color:var(--c-txt)}.reading th{color:var(--c-mut)}.reading .fig{background:var(--c-sec)}
+.toc a.act{color:var(--c-p);border-color:var(--c-p)}.toc a:hover{color:var(--c-txt);border-color:var(--c-p)}
+article code{color:var(--c-txt);background:var(--c-sec)}
+pre.code .s{color:var(--c-s)}pre.code .y{color:var(--c-txt)}
+.cv-tools a{color:var(--c-p)}#resume{border-color:var(--c-line)}#resume button:hover{color:var(--c-txt);border-color:var(--c-p)}
+@media(hover:hover){article .fold:hover,.case:hover,.sk>div:hover{border-color:color-mix(in srgb,var(--c-p) 55%,var(--c-line))}}
+
+/* Facebook cover background: amber dot grid over black, soft amber light behind the hero */
+body{background-color:var(--c-bg);background-image:radial-gradient(rgba(251,191,36,.07) 1.5px,transparent 2px);background-size:26px 26px}
+.hero,.cs-hero{background:radial-gradient(ellipse 55% 75% at 50% 50%,rgba(251,191,36,.13),transparent 70%)}
+section:nth-of-type(even){background-color:transparent}
+
+/* Window dots from the original design */
+.arch .bar i:nth-child(1){background:#FF5F57}.arch .bar i:nth-child(2){background:#FEBC2E}.arch .bar i:nth-child(3){background:#28C840}
+
+/* Logo: tile + split name */
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:Alexandria,Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.logo svg{width:30px;height:30px;flex:none}
+@media(max-width:480px){.logo{gap:7px}.logo svg{width:26px;height:26px}}
+@media(max-width:400px){.logo span{line-height:1.15}.logo b{display:block}}
+/* Contact: clean black with one soft amber light, so amber never mixes with the blue-gray card */
+.contact{background:radial-gradient(ellipse 70% 130% at 100% 50%,rgba(251,191,36,.11),transparent 70%),var(--c-sec);border-color:var(--c-line)}
+.contact:after{display:none}

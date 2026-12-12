@@ -1,0 +1,101 @@
+/* ===== v2 enhancement layer: refined palette + motion ===== */
+:root{
+ --bg:var(--c-bg);--bg2:var(--c-sec);--card:var(--c-card);--card2:var(--c-sec);--line:var(--c-line);--line2:var(--c-line);
+ --y:var(--c-p);--y2:var(--c-p);--ys:color-mix(in srgb,var(--c-p) 10%,transparent);
+ --t:var(--c-p);--ts:color-mix(in srgb,var(--c-p) 7%,transparent);--c:var(--c-p);
+ --yg:linear-gradient(135deg,var(--c-p) 0%,var(--c-p) 60%,var(--c-p) 100%);
+ --tg:linear-gradient(90deg,var(--c-p),var(--c-p));
+ --ease:cubic-bezier(.22,1,.36,1)}
+body{background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--c-p) 4%,transparent) 1px,transparent 1.5px);background-size:28px 28px}
+body:after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+ background:radial-gradient(40% 35% at 85% 10%,color-mix(in srgb,var(--c-p) 10%,transparent),transparent 70%),
+ radial-gradient(35% 30% at 5% 60%,color-mix(in srgb,var(--c-p) 4%,transparent),transparent 70%),
+ radial-gradient(30% 30% at 60% 100%,color-mix(in srgb,var(--c-p) 4%,transparent),transparent 70%);
+ animation:aurora 22s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(-4%,3%,0) scale(1.08)}}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:50;background:var(--tg);transform-origin:left;transform:scaleX(0)}
+/* nav */
+nav{background:color-mix(in srgb,var(--c-bg) 72%,transparent);transition:background .3s,box-shadow .3s}
+nav.scrolled{background:color-mix(in srgb,var(--c-bg) 92%,transparent);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+nav ul a{position:relative;transition:color .2s}
+nav ul a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--yg);transform:scaleX(0);transition:transform .3s var(--ease)}
+nav ul a:hover:after,nav ul a.act:after{transform:scaleX(1)}
+/* availability pulse */
+.avail:before{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c-p) 60%,transparent)}70%,100%{box-shadow:0 0 0 9px color-mix(in srgb,var(--c-p) 0%,transparent)}}
+/* animated gradient name */
+.hero h1 em,.cs-hero h1 em{background:linear-gradient(90deg,var(--c-p),var(--c-p) 40%,var(--c-p) 50%,var(--c-p) 60%,var(--c-p));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.hero:before{animation:float 9s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(-40px,30px) scale(1.1)}}
+/* hero entrance */
+.hero .grid>div:first-child>*,.cs-hero .wrap>*{opacity:0;transform:translateY(18px);animation:rise .8s var(--ease) forwards}
+.hero .grid>div:first-child>*:nth-child(2),.cs-hero .wrap>*:nth-child(2){animation-delay:.08s}
+.hero .grid>div:first-child>*:nth-child(3),.cs-hero .wrap>*:nth-child(3){animation-delay:.16s}
+.hero .grid>div:first-child>*:nth-child(4),.cs-hero .wrap>*:nth-child(4){animation-delay:.24s}
+.hero .grid>div:first-child>*:nth-child(5),.cs-hero .wrap>*:nth-child(5){animation-delay:.32s}
+.hero .grid>div:first-child>*:nth-child(6){animation-delay:.4s}
+.hero .arch{opacity:0;transform:translateY(18px);animation:rise 1s var(--ease) .3s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+/* architecture card */
+.arch{transition:transform .4s var(--ease);box-shadow:0 30px 80px -30px color-mix(in srgb,var(--c-p) 28%,transparent),var(--sh)}
+.arch .bar i:nth-child(1){background:var(--c-line)}.arch .bar i:nth-child(2){background:var(--c-line)}.arch .bar i:nth-child(3){background:var(--c-line)}
+/* buttons */
+.btn{transition:transform .25s var(--ease),border-color .2s,background .2s,box-shadow .25s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{position:relative;overflow:hidden}
+.btn.p:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .6s var(--ease)}
+.btn.p:hover:after{left:130%}
+/* spotlight cards */
+.card{position:relative;transition:border-color .3s,transform .35s var(--ease),box-shadow .35s}
+.card .spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c-p) 9%,transparent),transparent 45%)}
+.card:hover .spot{opacity:1}
+.card:hover{box-shadow:0 18px 50px -20px rgba(0,0,0,.7),0 0 0 1px color-mix(in srgb,var(--c-p) 12%,transparent)}
+.hl .card:hover,.case:hover{transform:translateY(-4px)}
+/* teal counter-accent: outcomes + alternate skill groups */
+.cs p:last-child{background:var(--ts)}
+.cs p:last-child b{color:var(--t)}
+
+.chips i{transition:border-color .2s,color .2s,transform .2s}
+.chips i:hover{border-color:var(--y);color:var(--y2);transform:translateY(-1px)}
+/* experience panel switch */
+.panel.on{animation:panelIn .45s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.tabs button{transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.tabs button:hover{transform:translateX(3px)}
+/* videos */
+.vid img{transition:transform .6s var(--ease)}.vid:hover img{transform:scale(1.05)}
+/* more links */
+.more{gap:4px;transition:gap .25s,color .2s}.more:hover,.case:hover .more{gap:10px;color:var(--y2)}
+/* contact */
+.contact{position:relative;overflow:hidden}
+.contact:after{content:"";position:absolute;right:-120px;bottom:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c-p) 12%,transparent),transparent 65%);animation:float 8s ease-in-out infinite alternate;pointer-events:none}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease),border-color .3s,box-shadow .35s;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.in.card:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .rv,.hero .grid>div>*,.cs-hero .wrap>*,.hero .arch{opacity:1!important;transform:none!important}}
+
+/* cover-style terminal accents */
+.hero h1{color:var(--c-txt)}
+.chips i{background:color-mix(in srgb,var(--c-p) 7%,transparent);border-color:color-mix(in srgb,var(--c-p) 35%,transparent);color:var(--y2)}
+.weeks .n{color:var(--y)}
+.label{color:var(--c-mut)}
+.eyebrow:after{content:"_";color:var(--y);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* hero facts: even 2x2 grid */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
+.facts b{font-size:21px}
+/* GitHub repo cards */
+.repos{display:grid;gap:12px}
+.repo{border:1px solid var(--line);border-radius:var(--rad-s);padding:16px 18px;background:var(--card2);transition:border-color .25s}
+.repo:hover{border-color:color-mix(in srgb,var(--c-p) 40%,transparent)}
+.repo .rh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.repo .rh b{color:var(--y2);font-size:14px}.repo .rh b a:hover{color:var(--y)}
+.repo .rh em{font:500 10.5px 'JetBrains Mono',monospace;font-style:normal;color:var(--dim);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;margin-left:6px}
+.repo .rh span{font:600 11px 'JetBrains Mono',monospace;color:var(--t);background:var(--ts);border-radius:6px;padding:2px 8px}
+.repo p{margin:6px 0 10px;color:var(--mut);font-size:14px}
+.repo .pts li{font-size:14px}
