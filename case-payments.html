@@ -12,7 +12,7 @@
 <nav><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FBBF24"/><path d="M9 23V9.5L16 17.5L23 9.5V23" fill="none" stroke="#07090D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mostafa <b>Mosaad</b></span></a><a class="btn sm" href="index.html#cases">← All case studies</a></div></nav>
 
 <header class="cs-hero"><div class="wrap">
- <span class="badge prod">Production · Lothgha App · part-time, remote</span>
+ <span class="badge prod">Professional work · Lothgha App · part-time, remote</span>
  <h1>Subscriptions across <em>three payment providers</em></h1>
  <p>One subscription state fed by Stripe, the Apple App Store and Google Play: verified on the server, safe against replays and duplicate webhooks, priced in many currencies, and reconciled against the stores' own records.</p>
  <div class="meta-grid">
@@ -23,25 +23,25 @@
  </div>
 </div></header>
 
-<div class="wrap cs-body">
+<main class="wrap cs-body">
  <aside class="toc">
   <a href="#s1">Overview</a><a href="#s2">Problem</a><a href="#s3">Constraints</a><a href="#s4">First approach</a><a href="#s5">Architecture</a><a href="#s6">Decisions</a><a href="#s7">Database</a><a href="#s8">Failure cases</a><a href="#s9">Testing</a><a href="#s10">Results</a>
  </aside>
  <article>
   <section id="s1"><details class="fold" open><summary><h2><span>01</span>Overview</h2></summary><div class="reading">
-   <p>Lothgha is a subscription language-learning platform with iOS and Android apps used across the Middle East and Europe. I rebuilt its backend in Laravel 12 with Filament and MySQL/MariaDB. A large part of that work was billing: users can subscribe through Stripe, the App Store or Google Play, and the backend has to reach the same answer every time to one question: <em>is this user premium right now?</em></p>
+   <p>Lothgha is a subscription language-learning platform with iOS and Android apps used across the Middle East and Europe. I rebuilt its backend in Laravel 12 with Filament and MySQL/MariaDB, in a multi-developer team. A large part of that work was billing: users can subscribe through Stripe, the App Store or Google Play, and the backend has to reach the same answer every time to one question: <em>is this user premium right now?</em></p>
   </div></details></section>
 
   <section id="s2"><details class="fold"><summary><h2><span>02</span>The problem</h2></summary><div class="reading">
    <div class="callout bad">There was a replay gap: one valid subscription could unlock premium on <b>more than one account</b>.</div>
-   <p>Three providers each have their own purchase format, their own notifications and their own idea of a transaction. Payments also arrived in currencies Stripe could not present at checkout. Over time our records had also drifted away from what Google Play said had been bought.</p>
+   <p>Three providers each have their own purchase format, their own notifications and their own idea of a transaction. Checkout also failed for five currencies that the existing Stripe integration could not charge. Over time our records had also drifted away from what Google Play said had been bought.</p>
   </div></details></section>
 
   <section id="s3"><details class="fold"><summary><h2><span>03</span>Requirements &amp; constraints</h2></summary><div class="reading">
    <ul>
     <li>A purchase proof sent by the app must be <b>verified on the server</b>, never trusted from the client.</li>
     <li>The same purchase or webhook can arrive more than once, and processing it twice must change nothing.</li>
-    <li>A user must pay the price they were shown, even if exchange rates move afterwards.</li>
+    <li>The exchange rate used for a payment must be kept with it, even if rates move afterwards.</li>
     <li>The apps must keep working while the backend is rebuilt underneath them.</li>
    </ul>
   </div></details></section>
@@ -50,7 +50,7 @@
    <p>The weak point was trust. If the backend accepts a purchase as valid without tying it to a single owner, the same proof can be replayed from another account. Each replay looks like a valid purchase.</p>
    <div class="two">
     <div class="callout bad" style="margin:0"><b>Before</b><br>Purchase accepted → premium granted to whoever sent it.</div>
-    <div class="callout ok" style="margin:0"><b>After</b><br>Purchase verified → bound to one transaction → processed once → premium for its owner only.</div>
+    <div class="callout ok" style="margin:0"><b>After</b><br>Purchase verified → matched to its owner → processed once → premium for that account only.</div>
    </div>
   </div></details></section>
 
@@ -70,9 +70,9 @@
     <figcaption>Every provider goes through the same pipeline: verify, normalize, deduplicate, record, then update the state.</figcaption>
    </figure>
    <ul>
-    <li><b>Stripe:</b> payments and webhooks, with webhook signatures verified.</li>
+    <li><b>Stripe:</b> card payments on web, with webhook signatures verified. If the integration does not support the local currency, the price is converted and charged in USD.</li>
     <li><b>App Store:</b> server-side verification of StoreKit 2 JWS-signed transactions.</li>
-    <li><b>Google Play:</b> server-side purchase verification and store notifications.</li>
+    <li><b>Google Play:</b> purchases are checked with the Google Play API on the server, and store notifications keep them up to date.</li>
     <li><b>One internal model:</b> whatever the provider, the result is a transaction record and a subscription state the apps can read.</li>
    </ul>
   </div></details></section>
@@ -80,43 +80,45 @@
   <section id="s6"><details class="fold"><summary><h2><span>06</span>Engineering decisions &amp; trade-offs</h2></summary><div class="reading">
    <table class="t">
     <tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr>
-    <tr><td>Verify on the server</td><td>The client can be modified, but a signed receipt can't be forged.</td><td>More provider-specific code to maintain.</td></tr>
+    <tr><td>Verify on the server</td><td>The client can be modified, so the server checks the store's signature or asks the store itself.</td><td>More provider-specific code to maintain.</td></tr>
     <tr><td>Idempotent handling</td><td>Webhooks and retries repeat, so the result must not.</td><td>Every handler needs a stable key and a "seen" check.</td></tr>
-    <tr><td>Freeze the FX rate at payment</td><td>A price shown, paid and refunded must stay the same number.</td><td>Rates are stored per transaction, not looked up later.</td></tr>
+    <tr><td>Store the exchange rate with the payment</td><td>Reports must use the rate from the day of the payment, not today's rate.</td><td>Each transaction carries extra settlement data.</td></tr>
+    <tr><td>Charge USD for unsupported currencies</td><td>A customer in Kuwait or Bahrain can pay instead of seeing a failed checkout.</td><td>The card is charged in USD, so the bank's own conversion applies.</td></tr>
     <tr><td>Re-runnable migrations</td><td>A big data move will be interrupted at some point.</td><td>Each step must detect and skip work already done.</td></tr>
    </table>
   </div></details></section>
 
   <section id="s7"><details class="fold"><summary><h2><span>07</span>Database design</h2></summary><div class="reading">
-   <p>The key idea is that a provider transaction belongs to <b>exactly one</b> owner, and the database enforces it.</p>
-   <pre class="code"><span class="c">-- simplified illustration of the idea, not the production schema</span>
-<span class="k">transactions</span>
-  id, user_id, provider        <span class="c">-- stripe | app_store | google_play</span>
-  provider_transaction_id      <span class="c">-- </span><span class="y">UNIQUE (provider, provider_transaction_id)</span>
-  amount, currency, fx_rate    <span class="c">-- rate frozen at payment time</span>
-  status, created_at</pre>
-   <p>A unique key on the provider's transaction ID turns "the same purchase twice" from a logic bug into a constraint violation that the code handles.</p>
+   <p>The rule is that a store transaction belongs to <b>exactly one</b> account. This is how it is enforced, described without the production schema:</p>
+   <ol>
+    <li>The purchase is verified with the store, which returns its transaction reference.</li>
+    <li>A short lock on that reference makes the app's request and the webhook take turns.</li>
+    <li>If the reference is already recorded for another account, the purchase is refused.</li>
+    <li>If it is already recorded for the same account, nothing is granted twice.</li>
+    <li>The payment and the subscription are updated in one database transaction.</li>
+   </ol>
+   <p>A payment can also only move between allowed states, so a late "failed" message can't undo a successful payment.</p>
   </div></details></section>
 
   <section id="s8"><details class="fold"><summary><h2><span>08</span>Failure scenarios &amp; edge cases</h2></summary><div class="reading">
    <table class="t">
     <tr><th>Scenario</th><th>Handling</th></tr>
-    <tr><td>Same receipt sent from a second account</td><td>Already bound to its owner, so the second account isn't granted premium.</td></tr>
+    <tr><td>Same receipt sent from a second account</td><td>The purchase already belongs to another account, so it is refused.</td></tr>
     <tr><td>Webhook delivered twice</td><td>The idempotency check makes the second delivery change nothing.</td></tr>
-    <tr><td>Currency Stripe can't present</td><td>Checkout restored for BHD, JOD, KWD, OMR and TND.</td></tr>
+    <tr><td>Customer pays in BHD, JOD, KWD, OMR or TND</td><td>The price is converted and charged in USD instead of failing.</td></tr>
     <tr><td>Store has a purchase we don't</td><td>Reconciliation against the Google Play / App Store Connect APIs.</td></tr>
     <tr><td>Migration stops halfway</td><td>Re-run it. Finished rows are skipped.</td></tr>
    </table>
   </div></details></section>
 
   <section id="s9"><details class="fold"><summary><h2><span>09</span>Testing strategy</h2></summary><div class="reading">
-   <p>I set up the project's PHPUnit/Pest test suite and a GitHub Actions CI/CD pipeline. Every change went through pull-request review, and releases were staged. That gave a multi-developer team a safe way to change billing code.</p>
+   <p>I set up the project's PHPUnit/Pest test suite and a GitHub Actions CI/CD pipeline. Changes went through pull-request review, and releases were staged. That gave a multi-developer team a safe way to change billing code.</p>
   </div></details></section>
 
   <section id="s10"><details class="fold"><summary><h2><span>10</span>Results &amp; lessons</h2></summary><div class="reading">
    <div class="two">
     <div class="card"><b style="font-size:26px;color:var(--y)">Closed</b><p style="color:var(--mut);margin:4px 0 0">The replay gap: one subscription no longer unlocks multiple accounts.</p></div>
-    <div class="card"><b style="font-size:26px;color:var(--y)">5</b><p style="color:var(--mut);margin:4px 0 0">Currencies restored at checkout.</p></div>
+    <div class="card"><b style="font-size:26px;color:var(--y)">5</b><p style="color:var(--mut);margin:4px 0 0">Currencies restored at checkout, through conversion to USD.</p></div>
     <div class="card"><b style="font-size:26px;color:var(--y)">30 + 14</b><p style="color:var(--mut);margin:4px 0 0">Missing transactions recovered + mispriced ones corrected.</p></div>
     <div class="card"><b style="font-size:26px;color:var(--y)">43,000+</b><p style="color:var(--mut);margin:4px 0 0">User recordings migrated to the new platform.</p></div>
    </div>
@@ -128,7 +130,7 @@
   </div></details></section>
   <div class="next"><a class="btn" href="index.html#cases">← All case studies</a><a class="btn" href="case-operations.html">Next: Retail operations →</a></div>
  </article>
-</div>
+</main>
 <footer>© 2026 Mostafa Mosaad</footer>
 <script src="assets/motion.js" defer></script>
 </body></html>

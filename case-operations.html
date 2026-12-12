@@ -12,7 +12,7 @@
 <nav><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FBBF24"/><path d="M9 23V9.5L16 17.5L23 9.5V23" fill="none" stroke="#07090D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mostafa <b>Mosaad</b></span></a><a class="btn sm" href="index.html#cases">← All case studies</a></div></nav>
 
 <header class="cs-hero"><div class="wrap">
- <span class="badge prod">Production · Gourmet Egypt · current role</span>
+ <span class="badge prod">Professional work · Gourmet Egypt · current role</span>
  <h1>Retail operations: <em>pricing, transfers</em> and background work</h1>
  <p>A central product and pricing service for 10+ stores, digital purchase order and stock transfer workflows, and moving heavy work off the request so users stop waiting.</p>
  <div class="meta-grid">
@@ -23,9 +23,9 @@
  </div>
 </div></header>
 
-<div class="wrap cs-body">
+<main class="wrap cs-body">
  <aside class="toc">
-  <a href="#s1">Overview</a><a href="#s2">Problem</a><a href="#s3">Constraints</a><a href="#s4">First approach</a><a href="#s5">Architecture</a><a href="#s6">Decisions</a><a href="#s7">Database</a><a href="#s8">Failure cases</a><a href="#s9">Testing</a><a href="#s10">Results</a>
+  <a href="#s1">Overview</a><a href="#s2">Problem</a><a href="#s3">Constraints</a><a href="#s4">First approach</a><a href="#s5">Architecture</a><a href="#s6">Decisions</a><a href="#s7">Database</a><a href="#s8">Failure cases</a><a href="#s9">Reliability</a><a href="#s10">Results</a>
  </aside>
  <article>
   <section id="s1"><details class="fold" open><summary><h2><span>01</span>Overview</h2></summary><div class="reading">
@@ -74,7 +74,7 @@
    <ul>
     <li><b>Product &amp; pricing service:</b> syncs catalog, pricing and nutrition data across POS, e-commerce and loyalty.</li>
     <li><b>Purchase orders &amp; stock transfers:</b> workflows between stores, with automated PDF generation and cold-chain tracking.</li>
-    <li><b>Dashboards &amp; delivery tracking:</b> secure REST APIs, Eloquent and live location updates.</li>
+    <li><b>Dashboards &amp; delivery tracking:</b> secure REST APIs and live location updates, built together with other developers.</li>
     <li><b>Background processing:</b> reports, notifications and third-party syncs run on Redis-backed queues and scheduled jobs.</li>
    </ul>
   </div></details></section>
@@ -101,8 +101,13 @@
    </table>
   </div></details></section>
 
-  <section id="s9"><details class="fold"><summary><h2><span>09</span>Testing strategy</h2></summary><div class="reading">
-   <p>The workflows are covered with Laravel feature tests, and queued jobs are tested on their own.</p>
+  <section id="s9"><details class="fold"><summary><h2><span>09</span>Reliability &amp; checks</h2></summary><div class="reading">
+   <ul>
+    <li><b>Price log:</b> price updates and adjustments are recorded, so a wrong price can be traced.</li>
+    <li><b>Cache locks:</b> a repeated request can't call an external endpoint twice at the same time.</li>
+    <li><b>Audit logs:</b> inventory overrides are recorded.</li>
+    <li><b>Monitoring:</b> Laravel Telescope is used to inspect requests, queries and jobs.</li>
+   </ul>
   </div></details></section>
 
   <section id="s10"><details class="fold"><summary><h2><span>10</span>Results &amp; lessons</h2></summary><div class="reading">
@@ -120,7 +125,7 @@
   </div></details></section>
   <div class="next"><a class="btn" href="case-payments.html">← Payments</a><a class="btn" href="case-slotly.html">Next: Slotly →</a></div>
  </article>
-</div>
+</main>
 <footer>© 2026 Mostafa Mosaad</footer>
 <script src="assets/motion.js" defer></script>
 </body></html>

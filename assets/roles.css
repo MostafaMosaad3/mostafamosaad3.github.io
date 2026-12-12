@@ -14,8 +14,8 @@ nav ul a:hover{color:var(--c-txt)}nav ul a.act{color:var(--c-p)}
 .btn:not(.p){color:var(--c-txt);border-color:var(--c-line)}
 .btn:not(.p):hover{border-color:var(--c-p);color:var(--c-txt)}
 .hero .title,.eyebrow,.label,.avail{color:var(--c-mut)}
-.avail:before,.eyebrow:before,.sk h4:before{background:var(--c-s)}.eyebrow:before{background:linear-gradient(90deg,var(--c-s),var(--c-p))}.eyebrow:after{color:var(--c-s)}
-.sk h4{color:var(--c-txt)}
+.avail:before,.eyebrow:before,.sk h3:before{background:var(--c-s)}.eyebrow:before{background:linear-gradient(90deg,var(--c-s),var(--c-p))}.eyebrow:after{color:var(--c-s)}
+.sk h3{color:var(--c-txt)}
 .arch{border-color:var(--c-line);background-color:var(--c-sec);background-image:radial-gradient(var(--c-line) 1px,transparent 1px)}
 .facts{background:var(--c-card)}
 .facts b,.facts>div:nth-child(even) b{color:var(--c-p)}.facts>div:nth-child(-n+2) b{color:var(--c-s)}

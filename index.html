@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mostafa Mosaad — Backend Developer</title>
-<meta property="og:type" content="website"><meta property="og:title" content="Mostafa Mosaad — Backend Developer"><meta property="og:description" content="Mostafa Mosaad — Backend developer (PHP & Laravel). Reliable APIs and production systems: database performance, concurrency, payment integrations, system reliability."><meta property="og:image" content="https://mostafamosaad3.github.io/assets/preview.jpg"><meta property="og:url" content="https://mostafamosaad3.github.io/"><link rel="canonical" href="https://mostafamosaad3.github.io/"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Mostafa Mosaad — Backend developer (PHP & Laravel). Reliable APIs and production systems: database performance, concurrency, payment integrations, system reliability.">
+<title>Mostafa Mosaad — Backend Developer | PHP, Laravel &amp; MySQL</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Mostafa Mosaad — Backend Developer | PHP, Laravel &amp; MySQL"><meta property="og:description" content="Backend developer working with PHP, Laravel and MySQL. Production experience in payment integrations, database performance, concurrency, queues and system reliability."><meta property="og:image" content="https://mostafamosaad3.github.io/assets/preview.jpg"><meta property="og:url" content="https://mostafamosaad3.github.io/"><link rel="canonical" href="https://mostafamosaad3.github.io/"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Backend developer working with PHP, Laravel and MySQL. Production experience in payment integrations, database performance, concurrency, queues and system reliability.">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg"><link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/motion.css">
@@ -12,7 +12,7 @@
 
 <nav><div class="wrap">
  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FBBF24"/><path d="M9 23V9.5L16 17.5L23 9.5V23" fill="none" stroke="#07090D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mostafa <b>Mosaad</b></span></a>
- <ul><li><a href="#highlights">Achievements</a></li><li><a href="#experience">Experience</a></li><li><a href="#cases">Case studies</a></li><li><a href="#content">Content</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+ <ul><li><a href="#highlights">Achievements</a></li><li><a href="#experience">Experience</a></li><li><a href="#cases">Case studies</a></li><li><a href="#skills">Skills</a></li><li><a href="#content">Content</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
  <div class="cv-actions"><a href="assets/Mostafa_Mosaad_CV.pdf" class="btn sm view-cv" aria-haspopup="dialog">View CV</a><a class="btn p sm" href="assets/Mostafa_Mosaad_CV.pdf" download>Download CV</a></div>
 </div></nav>
 
@@ -20,8 +20,8 @@
  <div>
   <div class="avail">Open to backend roles · Cairo or remote</div>
   <h1>Mostafa <em>Mosaad</em></h1>
-  <div class="title">Backend Developer · PHP &amp; Laravel</div>
-  <p class="lead">I build reliable APIs and production systems, with a focus on database performance, concurrency, payment integrations and system reliability. I've done it for retail operations and for a subscription mobile app with users across the Middle East and Europe.</p>
+  <div class="title">Backend Developer | PHP, Laravel &amp; MySQL</div>
+  <p class="lead"><b class="lead-1">Building reliable backend systems, scalable APIs and payment integrations.</b> Experienced in production systems involving database performance, concurrency, asynchronous processing, payment verification, and system reliability.</p>
   <div class="row">
    <a class="btn p" href="#cases">Read the case studies</a>
    <a class="btn" href="https://github.com/MostafaMosaad3" target="_blank" rel="noopener">GitHub</a>
@@ -75,96 +75,90 @@
   </svg>
  </div>
 </div>  <div class="facts">
-   <div><b>30 sec → 2 sec</b><span>user wait time, after moving heavy work to queues</span></div>
+   <div><b>30 sec → under 2 sec</b><span>user wait, after moving reports and syncs to queues</span></div>
    <div><b>43,000+</b><span>user recordings migrated to a new platform</span></div>
-   <div><b>10+ stores</b><span>run on one product &amp; pricing system I built</span></div>
+   <div><b>10+ stores</b><span>run on one product &amp; pricing system</span></div>
    <div><b>3 payment providers</b><span>Stripe (web) · Apple App Store (iOS) · Google Play (Android)</span></div>
   </div></div></header>
 
+<main>
 <section id="highlights"><div class="wrap">
- <div class="sh"><div><div class="eyebrow">Achievements</div><h2>Key <em>achievements</em></h2><p class="sub">Real results from production work.</p></div></div>
+ <div class="sh"><div><div class="eyebrow">Achievements</div><h2>Key <em>achievements</em></h2><p class="sub">Results from production systems, with how each one was done.</p></div></div>
  <div class="hl">
-  <div class="card"><div class="num">30 → 2<small>seconds of user wait</small></div><h3>Cut user wait time from ~30s to under 2s</h3><p>Moved reports, notifications and third-party synchronization off the request into Redis-backed Laravel queues and scheduled jobs.</p><div class="chips"><i>Redis</i><i>Queues</i><i>Scheduler</i></div></div>
-  <div class="card"><div class="num">1 → 1<small>subscription : account</small></div><h3>Closed a gap where one subscription unlocked many accounts</h3><p>Closed a replay gap with server-side purchase verification (StoreKit 2 JWS signatures), webhooks and idempotent transaction handling.</p><div class="chips"><i>StoreKit 2</i><i>Google Play</i><i>Idempotency</i></div></div>
-  <div class="card"><div class="num">5<small>currencies restored</small></div><h3>Restored checkout in 5 currencies Stripe could not show</h3><p>Built multi-currency pricing with the exchange rate frozen at payment time, and restored checkout in BHD, JOD, KWD, OMR and TND, which Stripe could not present.</p><div class="chips"><i>Stripe</i><i>Multi-currency</i></div></div>
-  <div class="card"><div class="num">43,000+<small>recordings migrated</small></div><h3>Migrated 43,000+ user recordings to the new platform</h3><p>Migrated user audio recordings and legacy data using idempotent, re-runnable migrations and Artisan commands.</p><div class="chips"><i>Migrations</i><i>Artisan</i><i>MariaDB</i></div></div>
-  <div class="card"><div class="num">44<small>transactions reconciled</small></div><h3>Recovered 30 missing and fixed 14 mispriced payments</h3><p>Recovered 30 missing and corrected 14 mispriced Google Play transactions by reconciling against the Google Play and App Store Connect APIs.</p><div class="chips"><i>Reconciliation</i><i>Store APIs</i></div></div>
-  <div class="card"><div class="num">~40%<small>faster API responses</small></div><h3>Made API responses ~40% faster</h3><p>Improved response times through MySQL indexing and query optimization, with no framework.</p><div class="chips"><i>MySQL</i><i>Indexing</i><i>Native PHP</i></div></div>
+  <div class="card"><div class="num">30 → &lt;2<small>seconds of user wait</small></div><h3>Cut user wait from ~30 seconds to under 2</h3><p>Reports, notifications and third-party syncs ran inside the request. I moved them to Redis-backed Laravel queues and scheduled jobs.</p><div class="chips"><i>Redis</i><i>Queues</i><i>Scheduler</i></div></div>
+  <div class="card"><div class="num">1 → 1<small>1 subscription → 1 account</small></div><h3>Prevented subscription replay across multiple accounts</h3><p>Every purchase is verified with the store on the server, matched to the account that owns it, and refused if another account sends it again.</p><div class="chips"><i>StoreKit 2</i><i>Google Play</i><i>Idempotency</i></div></div>
+  <div class="card"><div class="num">5<small>currencies restored</small></div><h3>Restored checkout for five currencies</h3><p>The existing Stripe integration could not charge BHD, JOD, KWD, OMR or TND. Checkout now converts the local price and charges the equivalent in USD.</p><div class="chips"><i>Stripe</i><i>Multi-currency</i></div></div>
+  <div class="card"><div class="num">43,000+<small>recordings migrated</small></div><h3>Moved 43,000+ user recordings to the new platform</h3><p>Audio recordings and legacy data moved with idempotent migrations and Artisan commands that can stop halfway and be run again safely.</p><div class="chips"><i>Migrations</i><i>Artisan</i><i>MariaDB</i></div></div>
+  <div class="card"><div class="num">44<small>payment records fixed</small></div><h3>30 missing transactions recovered, 14 mispriced corrected</h3><p>I compared our Google Play records with the store's own reports, then restored what was missing and corrected wrong amounts.</p><div class="chips"><i>Reconciliation</i><i>Store APIs</i></div></div>
+  <div class="card"><div class="num">~40%<small>faster API responses</small></div><h3>Made API responses about 40% faster</h3><p>I improved the slow queries with MySQL indexing and query optimization, in the native PHP version of the platform.</p><div class="chips"><i>MySQL</i><i>Indexing</i><i>Native PHP</i></div></div>
  </div>
 </div></section>
 
 <section id="experience"><div class="wrap">
- <div class="sh"><div><div class="eyebrow">Experience</div><h2>Professional experience</h2><p class="sub">Paid roles only. Personal projects are listed separately under case studies.</p></div><a class="btn sm view-cv" href="assets/Mostafa_Mosaad_CV.pdf" aria-haspopup="dialog">View CV</a></div>
+ <div class="sh"><div><div class="eyebrow">Experience</div><h2>Professional experience</h2><p class="sub">Paid roles only. Personal projects are listed separately and labelled as personal.</p></div><a class="btn sm view-cv" href="assets/Mostafa_Mosaad_CV.pdf" aria-haspopup="dialog">View CV</a></div>
  <div class="exp">
-  <div class="tabs">
-   <button class="on" data-t="e1"><b>Gourmet Egypt</b><span>May 2025 — Present</span></button>
-   <button data-t="e2"><b>Lothgha App</b><span>Oct 2025 — Oct 2026 · part-time</span></button>
-   <button data-t="e3"><b>Lothgha App</b><span>Jan 2025 — Apr 2025</span></button>
-   <button data-t="e4"><b>ITSP Group</b><span>Oct 2024 — Jan 2025</span></button>
+  <div class="tabs" role="tablist" aria-label="Jobs">
+   <button type="button" role="tab" id="t1" aria-controls="e1" aria-selected="true" class="on" data-t="e1"><b>Gourmet Egypt</b><span>May 2025 — Present</span></button>
+   <button type="button" role="tab" id="t2" aria-controls="e2" aria-selected="false" data-t="e2"><b>Lothgha App</b><span>Oct 2025 — Oct 2026 · part-time</span></button>
+   <button type="button" role="tab" id="t3" aria-controls="e3" aria-selected="false" data-t="e3"><b>Lothgha App</b><span>Jan 2025 — Apr 2025</span></button>
+   <button type="button" role="tab" id="t4" aria-controls="e4" aria-selected="false" data-t="e4"><b>ITSP Group</b><span>Oct 2024 — Jan 2025</span></button>
   </div>
   <div class="card" style="padding:30px">
-   <div class="panel on" id="e1">
+   <div class="panel on" id="e1" role="tabpanel" aria-labelledby="t1">
     <div class="ph"><div><h3>Backend Developer</h3><div style="color:var(--mut);margin-top:4px">Gourmet Egypt · Zamalek, Egypt</div></div><div class="row"><span class="badge prod">Current role</span><span class="d">May 2025 — Present</span></div></div>
     <div class="ctx"><span class="label">System context</span>Internal operations platform for a multi-store food retailer. Store, warehouse, procurement and delivery teams use it daily, and it connects POS, e-commerce and loyalty channels.</div>
-    <div class="blk"><span class="label">What I did</span><ul class="pts">
-     <li>A centralized product and pricing service that syncs catalog, pricing and nutrition data across POS, e-commerce and loyalty, giving 10+ stores one source of truth instead of manual updates.</li>
-     <li>Purchase order and inter-store stock transfer workflows with automated PDF generation and cold-chain tracking, replacing manual work for ~50 procurement, warehouse and store staff.</li>
-     <li>Real-time operational dashboards and delivery tracking with secure REST APIs, Eloquent and live location updates.</li>
-     <li>Moved reports, notifications and third-party syncs to Redis-backed Laravel Queues and scheduled jobs, cutting user wait from ~30 seconds to under 2 seconds.</li>
-    </ul></div>
-    <div class="blk"><span class="label">Challenges → outcomes</span><div class="cs">
-     <div><p><b>CHALLENGE</b>Each channel kept its own product and price data, updated by hand.</p><p><b>OUTCOME</b>One source of truth for 10+ stores.</p></div>
-     <div><p><b>CHALLENGE</b>Purchase orders and stock transfers were manual for ~50 staff.</p><p><b>OUTCOME</b>Digital workflows with generated documents and tracking.</p></div>
-     <div><p><b>CHALLENGE</b>Reports and third-party syncs ran inside the request (~30s waits).</p><p><b>OUTCOME</b>Queued and scheduled work; waits under 2 seconds.</p></div>
+    <div class="blk" data-open><span class="label">Key problems I worked on</span><div class="cs">
+     <div><p><b>PROBLEM</b>Reports, notifications and third-party syncs ran inside the request, so users waited ~30 seconds.</p><p><b>WHAT I DID</b>Moved them to Redis-backed Laravel queues and scheduled jobs.</p><p><b>RESULT</b>User wait under 2 seconds.</p></div>
+     <div><p><b>PROBLEM</b>Each channel kept its own product and price data, updated by hand.</p><p><b>WHAT I DID</b>Built a central product and pricing service that syncs POS, e-commerce and loyalty.</p><p><b>RESULT</b>One source of truth for 10+ stores.</p></div>
+     <div><p><b>PROBLEM</b>Purchase orders and stock transfers between stores were manual.</p><p><b>WHAT I DID</b>Built the order and transfer workflows, with generated PDF documents and cold-chain tracking.</p><p><b>RESULT</b>Manual process replaced for ~50 staff.</p></div>
     </div></div>
-    <div class="blk"><span class="label">GitHub contributions · 398 commits</span><div class="repos"><div class="repo"><div class="rh"><b class="mono">CMS <em>private</em></b><span>177 commits</span></div><p>Product content &amp; pricing platform used by the e-commerce, POS and loyalty teams.</p><ul class="pts"><li>Nutrition facts for products, with an exportable nutrition sheet.</li><li>Bulk pipelines: create/update content (Arabic mirrored from English), assign categories, assign item stores, validate kits.</li><li>Kits (KitRatio one-to-one and one-to-many) and product alternatives, with validation and exports.</li><li>Price updates and price adjustments with a full price log.</li><li>Reports and Excel exports: web items with no stock, items with no image, non-web items, statistics (Repository pattern).</li><li>Inventory bypass management with audit logs, and role permissions with Spatie.</li><li>Performance: cursor instead of paginate, optimized product queue with scopes and resources.</li></ul></div><div class="repo"><div class="rh"><b class="mono">IMS-Backend</b><span>160 commits</span></div><p>Inventory management system for purchase orders and stock transfers between stores.</p><ul class="pts"><li>Purchase orders, Transfer In / Transfer Out, return to supplier and supplier orders.</li><li>Rebuilt the commit flow with the Strategy pattern, queued follow-up jobs and async listeners.</li><li>PDF documents per order type (A4/A5, two copies, process lead time) and one de-duplicated email per store.</li><li>Cache locks to block duplicate calls to external endpoints, and Laravel Telescope for monitoring.</li><li>Store and transfer-status reports, users and cashiers with security levels, drivers, change password.</li></ul></div><div class="repo"><div class="rh"><b class="mono">OrderScreens-Backend <em>private</em></b><span>36 commits</span></div><p>Backend for the in-store order preparation screens.</p><ul class="pts"><li>Order management with item logs and an approval system.</li><li>RMS build/break and kit-check endpoints, platter replacement.</li><li>Moved the menu API into the project; orders filtered by the user's department.</li><li>Fixed N+1 queries and removed a stale cache so screens show real-time data.</li></ul></div><div class="repo"><div class="rh"><b class="mono">DeliveryTracking <em>private</em></b><span>25 commits</span></div><p>Driver and delivery tracking API with a Filament admin.</p><ul class="pts"><li>Trips with an order state machine and per-trip delivery logs.</li><li>Driver login and profile endpoints, with order and amount totals per shift.</li><li>Per-store check-in and zone radius settings, real store coordinates.</li><li>Filament admin with stats cards, plus an audit of who deletes records.</li></ul></div></div></div>
+    <div class="blk"><span class="label">All responsibilities</span><ul class="pts">
+     <li>Centralized product and pricing service: catalog, pricing and nutrition data synced across POS, e-commerce and loyalty.</li>
+     <li>Purchase order and inter-store stock transfer workflows with automated PDF generation and cold-chain tracking.</li>
+     <li>Contributed to operational dashboards and delivery tracking with secure REST APIs and live location updates.</li>
+     <li>Redis-backed queues and scheduled jobs for reports, notifications and third-party syncs.</li>
+    </ul></div>
+    <div class="blk"><span class="label">Code contributions · 398 commits</span><p class="note">These repositories belong to Gourmet Egypt, so the code is not linked here. This is a summary of my part.</p><div class="repos"><div class="repo"><div class="rh"><b class="mono">Product content platform <em>company repository</em></b><span>177 commits</span></div><p>Product content &amp; pricing platform used by the e-commerce, POS and loyalty teams.</p><ul class="pts"><li>Nutrition facts for products, with an exportable nutrition sheet.</li><li>Bulk pipelines: create/update content (Arabic mirrored from English), assign categories, assign item stores, validate kits.</li><li>Product kits and product alternatives, with validation and exports.</li><li>Price updates and price adjustments with a full price log.</li><li>Reports and Excel exports: web items with no stock, items with no image, non-web items, statistics (Repository pattern).</li><li>Audit logs for inventory overrides, and role permissions with Spatie.</li><li>Performance: cursor pagination on large lists and a faster product queue.</li></ul></div><div class="repo"><div class="rh"><b class="mono">Inventory management backend <em>company repository</em></b><span>160 commits</span></div><p>Inventory management system for purchase orders and stock transfers between stores.</p><ul class="pts"><li>Purchase orders, Transfer In / Transfer Out, return to supplier and supplier orders.</li><li>Rebuilt the commit flow with the Strategy pattern, queued follow-up jobs and async listeners.</li><li>PDF documents per order type (A4/A5, two copies, process lead time) and one de-duplicated email per store.</li><li>Cache locks to block duplicate calls to external endpoints, and Laravel Telescope for monitoring.</li><li>Store and transfer-status reports, plus user, cashier and driver management with access levels.</li></ul></div><div class="repo"><div class="rh"><b class="mono">Order preparation backend <em>company repository</em></b><span>36 commits</span></div><p>Backend for the in-store order preparation screens.</p><ul class="pts"><li>Order management with item logs and an approval system.</li><li>Kit build, break and check endpoints.</li><li>Moved the menu API into the project; orders filtered by the user's department.</li><li>Fixed N+1 queries and removed a stale cache so screens show real-time data.</li></ul></div><div class="repo"><div class="rh"><b class="mono">Delivery tracking API <em>company repository</em></b><span>25 commits</span></div><p>Driver and delivery tracking API with a Filament admin, built together with other developers.</p><ul class="pts"><li>Trips with an order state machine and per-trip delivery logs.</li><li>Driver login and profile endpoints, with order and amount totals per shift.</li><li>Per-store check-in and zone radius settings, real store coordinates.</li><li>Filament admin with stats cards, plus an audit trail for deletions.</li></ul></div></div></div>
     <div class="blk"><span class="label">Stack</span><div class="chips"><i>Laravel</i><i>MySQL</i><i>Redis</i><i>Queues</i><i>Scheduler</i><i>REST APIs</i><i>PDF generation</i></div></div>
     <a class="more" href="case-operations.html">Read the case study →</a>
    </div>
-   <div class="panel" id="e2">
+   <div class="panel" id="e2" role="tabpanel" aria-labelledby="t2">
     <div class="ph"><div><h3>Backend Developer</h3><div style="color:var(--mut);margin-top:4px">Lothgha App · Jeddah, KSA · remote</div></div><div class="row"><span class="badge pt">Part-time · alongside main role</span><span class="d">Oct 2025 — Oct 2026</span></div></div>
     <div class="ctx"><span class="label">System context</span>Subscription language-learning platform serving iOS and Android apps for users across the Middle East and Europe. I rebuilt the backend on Laravel 12, Filament and MySQL/MariaDB.</div>
-    <div class="blk"><span class="label">What I did</span><ul class="pts">
-     <li>Rebuilt the whole backend on Laravel 12, Filament and MySQL/MariaDB for the iOS and Android apps.</li>
-     <li>Integrated 3 payment providers: <b>Stripe</b> (card payments on web), <b>Apple App Store</b> (in-app purchases on iOS) and <b>Google Play</b> (in-app purchases on Android), with server-side purchase verification (StoreKit 2 JWS signatures), webhooks and idempotent transaction handling.</li>
-     <li>Multi-currency pricing with exchange rates frozen at payment time, restoring checkout in BHD, JOD, KWD, OMR and TND.</li>
-     <li>Reconciled our records against the Google Play and App Store Connect APIs: 30 missing transactions recovered, 14 mispriced ones corrected.</li>
-     <li>Migrated 43,000+ user audio recordings and legacy data with idempotent, re-runnable migrations and Artisan commands.</li>
-     <li>Real-time session status with Laravel Reverb (WebSockets), plus scheduled reminders and FCM push notifications sent in each user's own time zone.</li>
-     <li>Set up the PHPUnit/Pest test suite, the GitHub Actions CI/CD pipeline and the pull-request review workflow, enabling safe staged releases for a multi-developer team.</li>
-    </ul></div>
-    <div class="blk"><span class="label">Challenges → outcomes</span><div class="cs">
-     <div><p><b>CHALLENGE</b>A replay gap let one subscription unlock premium on several accounts.</p><p><b>OUTCOME</b>StoreKit 2 JWS verification + idempotent handling closed it.</p></div>
-     <div><p><b>CHALLENGE</b>Stripe could not present checkout in 5 currencies.</p><p><b>OUTCOME</b>Checkout restored in BHD, JOD, KWD, OMR and TND.</p></div>
-     <div><p><b>CHALLENGE</b>Google Play records disagreed with our database.</p><p><b>OUTCOME</b>30 missing transactions recovered, 14 mispriced ones corrected.</p></div>
-     <div><p><b>CHALLENGE</b>Legacy platform data had to move to the new backend.</p><p><b>OUTCOME</b>43,000+ recordings migrated with re-runnable migrations.</p></div>
+    <div class="blk" data-open><span class="label">Key problems I worked on</span><div class="cs">
+     <div><p><b>PROBLEM</b>One valid subscription could unlock premium on several accounts.</p><p><b>WHAT I DID</b>Added server-side purchase verification (StoreKit 2 JWS signatures), an owner check and idempotent handling.</p><p><b>RESULT</b>Replay gap closed: one subscription, one account.</p></div>
+     <div><p><b>PROBLEM</b>The existing Stripe integration could not charge five local currencies.</p><p><b>WHAT I DID</b>Converted the local price and charged the USD equivalent for those currencies.</p><p><b>RESULT</b>Checkout restored for BHD, JOD, KWD, OMR and TND customers.</p></div>
+     <div><p><b>PROBLEM</b>Google Play's records and our database disagreed.</p><p><b>WHAT I DID</b>Reconciled transactions against the Google Play and App Store Connect APIs.</p><p><b>RESULT</b>30 missing transactions recovered, 14 mispriced ones corrected.</p></div>
+     <div><p><b>PROBLEM</b>Recordings and legacy data had to move to the new backend.</p><p><b>WHAT I DID</b>Wrote idempotent, re-runnable migrations and Artisan commands.</p><p><b>RESULT</b>43,000+ recordings migrated.</p></div>
     </div></div>
-    <div class="blk"><span class="label">GitHub contributions · 44 commits</span><div class="repos"><div class="repo"><div class="rh"><b class="mono">Lothgha_Staging <em>private</em></b><span>44 commits</span></div><p>Staging backend of the Lothgha app.</p><ul class="pts"><li>Google Meet sessions through per-specialist Google OAuth2, with calendar invites to specialist and user.</li><li>Auto-generated Meet links, editable session URLs synced to Google Calendar, and a 15-minute join window.</li><li>Fixed payment bugs and added payment lifecycle test endpoints and v4 payment routes.</li><li>Support groups feature (description, target, goals).</li><li>Staging CI/CD with GitHub Actions and secured secrets.</li></ul></div></div></div>
+    <div class="blk"><span class="label">All responsibilities</span><ul class="pts">
+     <li>Rebuilt the backend on Laravel 12, Filament and MySQL/MariaDB for the iOS and Android apps, in a multi-developer team.</li>
+     <li>Integrated <b>Stripe</b> (card payments on web), <b>Apple App Store</b> (in-app purchases on iOS) and <b>Google Play</b> (in-app purchases on Android), with webhooks and server-side purchase verification.</li>
+     <li>Multi-currency pricing, with the exchange rate stored on the transaction.</li>
+     <li>Real-time session status with Laravel Reverb (WebSockets), plus scheduled reminders and FCM push notifications sent in each user's own time zone.</li>
+     <li>Set up the PHPUnit/Pest test suite, the GitHub Actions CI/CD pipeline and the pull-request review workflow, enabling staged releases.</li>
+    </ul></div>
+    <div class="blk"><span class="label">Code contributions · 44 commits</span><p class="note">This repository belongs to the company, so the code is not linked here.</p><div class="repos"><div class="repo"><div class="rh"><b class="mono">Lothgha backend <em>company repository</em></b><span>44 commits</span></div><p>Backend of the Lothgha app.</p><ul class="pts"><li>Google Meet sessions through per-specialist Google OAuth2, with calendar invites to specialist and user.</li><li>Auto-generated Meet links, editable session URLs synced to Google Calendar, and a 15-minute join window.</li><li>Fixed payment bugs and added payment lifecycle test endpoints and v4 payment routes.</li><li>Support groups feature (description, target, goals).</li><li>CI/CD with GitHub Actions.</li></ul></div></div></div>
     <div class="blk"><span class="label">Stack</span><div class="chips"><i>Laravel 12</i><i>Filament</i><i>MySQL / MariaDB</i><i>Stripe</i><i>StoreKit 2</i><i>Google Play Billing</i><i>Reverb</i><i>FCM</i><i>Pest</i><i>GitHub Actions</i></div></div>
     <a class="more" href="case-payments.html">Read the case study →</a>
    </div>
-   <div class="panel" id="e3">
+   <div class="panel" id="e3" role="tabpanel" aria-labelledby="t3">
     <div class="ph"><div><h3>PHP Developer</h3><div style="color:var(--mut);margin-top:4px">Lothgha App · Jeddah, KSA</div></div><span class="d">Jan 2025 — Apr 2025</span></div>
     <div class="ctx"><span class="label">System context</span>The first version of the same platform, built in native PHP with no framework.</div>
-    <div class="blk"><span class="label">What I did</span><ul class="pts">
+    <div class="blk" data-open><span class="label">What I did</span><ul class="pts">
      <li>REST APIs and an admin dashboard in native PHP, applying OOP, MVC and SOLID principles.</li>
      <li>Improved API response times by ~40% through MySQL indexing and query optimization.</li>
      <li>WebSocket-based live dashboard updates.</li>
     </ul></div>
-    <div class="blk"><span class="label">Challenges → outcomes</span><div class="cs">
-     <div><p><b>CHALLENGE</b>Slow API responses.</p><p><b>OUTCOME</b>~40% faster through MySQL indexing and query optimization.</p></div>
-    </div></div>
     <div class="blk"><span class="label">Stack</span><div class="chips"><i>PHP</i><i>MySQL</i><i>MVC</i><i>WebSockets</i></div></div>
    </div>
-   <div class="panel" id="e4">
+   <div class="panel" id="e4" role="tabpanel" aria-labelledby="t4">
     <div class="ph"><div><h3>Backend Developer</h3><div style="color:var(--mut);margin-top:4px">ITSP Group · Giza, Egypt</div></div><span class="d">Oct 2024 — Jan 2025</span></div>
-    <div class="ctx"><span class="label">System context</span>Laravel REST APIs backed by normalized MySQL schemas.</div>
-    <div class="blk"><span class="label">What I did</span><ul class="pts">
+    <ul class="pts" style="margin-top:20px">
      <li>Developed and documented 50+ REST API endpoints in Laravel, backed by normalized MySQL schemas.</li>
-     <li>Organized business logic into service layers.</li>
-     <li>Wrote integration tests for API contracts ahead of each staging release.</li>
-    </ul></div>
-    <div class="blk"><span class="label">Stack</span><div class="chips"><i>Laravel</i><i>MySQL</i><i>Service layer</i><i>Integration tests</i></div></div>
+     <li>Organized business logic into service layers, and wrote integration tests for API contracts ahead of each staging release.</li>
+    </ul>
+    <div style="margin-top:20px"><div class="chips"><i>Laravel</i><i>MySQL</i><i>Service layer</i><i>Integration tests</i></div></div>
    </div>
   </div>
  </div>
@@ -174,17 +168,29 @@
  <div class="sh"><div><div class="eyebrow">Case studies</div><h2>How I approach <em>hard backend problems</em></h2><p class="sub">Each case study covers the problem, the constraints, what failed first, the design, the edge cases and what I learned.</p></div></div>
  <div class="cases">
   <a class="card case" href="case-payments.html">
-   <div class="l"><span class="badge prod">Production · Lothgha App</span><h3>Subscriptions across three payment providers</h3><p>Stripe, the Apple App Store and Google Play feeding one subscription state, with verified purchases, idempotent webhooks, multi-currency pricing and reconciliation against store reports.</p><span class="more">Read case study →</span></div>
-   <div class="r"><div><span class="label">Core problem</span>One purchase must unlock exactly one account, exactly once.</div><div><span class="label">Key ideas</span>Server-side verification · idempotency keys · frozen FX rates · reconciliation</div><div class="chips"><i>Stripe</i><i>StoreKit 2</i><i>Play Billing</i><i>Webhooks</i></div></div>
+   <div class="l"><span class="badge prod">Professional work · Lothgha App · part-time</span><h3>Subscriptions across three payment providers</h3><p>Stripe, the Apple App Store and Google Play feeding one subscription state, with verified purchases, idempotent webhooks, multi-currency pricing and reconciliation against store reports.</p><span class="more">Read case study →</span></div>
+   <div class="r"><div><span class="label">Core problem</span>One purchase must unlock exactly one account, exactly once.</div><div><span class="label">Key ideas</span>Server-side verification · owner check · idempotent handling · reconciliation</div><div class="chips"><i>Stripe</i><i>StoreKit 2</i><i>Play Billing</i><i>Webhooks</i></div></div>
   </a>
   <a class="card case" href="case-operations.html">
-   <div class="l"><span class="badge prod">Production · Gourmet Egypt</span><h3>Retail operations: pricing, transfers and background work</h3><p>A central product and pricing service for 10+ stores, purchase order and stock transfer workflows, and moving heavy work off the request path.</p><span class="more">Read case study →</span></div>
+   <div class="l"><span class="badge prod">Professional work · Gourmet Egypt</span><h3>Retail operations: pricing, transfers and background work</h3><p>A central product and pricing service for 10+ stores, purchase order and stock transfer workflows, and moving heavy work off the request path.</p><span class="more">Read case study →</span></div>
    <div class="r"><div><span class="label">Core problem</span>Many channels, one truth, and no user waiting 30 seconds.</div><div><span class="label">Key ideas</span>Single source of truth · workflow states · queues &amp; scheduler</div><div class="chips"><i>Laravel</i><i>Redis</i><i>Queues</i><i>MySQL</i></div></div>
   </a>
   <a class="card case" href="case-slotly.html">
-   <div class="l"><span class="badge pers">Personal project · core built</span><h3>Slotly: booking without double-booking</h3><p>A multi-tenant booking platform I'm building to study concurrency in depth: row locks, slot holds, idempotency keys, webhook inbox and transactional outbox. It's also the source of my weekly Arabic series.</p><span class="more">Read case study →</span></div>
-   <div class="r"><div><span class="label">Core problem</span>Two customers click the same slot in the same millisecond.</div><div><span class="label">Key ideas</span>The DB is the referee · <code style="font-size:12px">FOR UPDATE</code> · UTC + IANA zones</div><div class="chips"><i>Laravel 12</i><i>MySQL 8</i><i>Redis</i><i>Pest</i></div></div>
+   <div class="l"><span class="badge pers">Personal project · core built</span><h3>Slotly: booking without double-booking</h3><p>A multi-tenant booking platform I'm building to study concurrency in depth: staff-row locking, slot holds, idempotency keys, webhook inbox and transactional outbox. Not a production system.</p><span class="more">Read case study →</span></div>
+   <div class="r"><div><span class="label">Core problem</span>Two customers click the same slot in the same millisecond.</div><div><span class="label">Key ideas</span>Lock the staff row first · idempotency keys · inbox &amp; outbox</div><div class="chips"><i>Laravel 12</i><i>MySQL</i><i>Queues</i><i>Pest</i></div></div>
   </a>
+ </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+ <div class="sh"><div><div class="eyebrow">Skills</div><h2>Technical skills</h2><p class="sub">Tools I have used at work or in the projects on this page.</p></div></div>
+ <div class="sk">
+  <div><h3>Backend development</h3><div class="chips"><i>PHP</i><i>Laravel</i><i>Eloquent</i><i>REST APIs</i><i>OOP</i><i>SOLID principles</i></div></div>
+  <div><h3>Database &amp; caching</h3><div class="chips"><i>MySQL</i><i>MariaDB</i><i>Redis</i><i>Database indexing</i><i>Query optimization</i><i>Data migration</i></div></div>
+  <div><h3>Backend architecture</h3><div class="chips"><i>Database transactions</i><i>Concurrency control</i><i>Queues &amp; scheduled jobs</i><i>Design patterns</i><i>Service layers</i><i>Webhooks</i><i>Idempotency</i></div></div>
+  <div><h3>Payment integrations</h3><div class="chips"><i>Stripe</i><i>Apple StoreKit 2</i><i>Google Play Billing</i></div></div>
+  <div><h3>Testing &amp; tools</h3><div class="chips"><i>Pest</i><i>PHPUnit</i><i>Docker</i><i>Git</i><i>GitHub Actions</i><i>Code review</i></div></div>
+  <div><h3>Laravel ecosystem</h3><div class="chips"><i>Filament</i><i>Livewire</i><i>Sanctum</i><i>Scout</i><i>Meilisearch</i><i>Reverb (WebSockets)</i><i>FCM push</i></div></div>
  </div>
 </div></section>
 
@@ -193,7 +199,7 @@
  <div class="content">
   <div>
    <p style="margin:0 0 16px;color:var(--txt)">Why I write: explaining a concept to someone else is how I find out whether I really understand it. Each post follows one real case: the bug, the fix that looked right but failed, and the fix that works.</p>
-   <div class="card" style="padding:18px"><div class="label">Best performing post</div><div style="color:var(--h);font-weight:600;margin-top:6px">Why working hours should not be stored in UTC</div><div style="color:var(--mut);font-size:14px">1,194 impressions · Week 6, Timezones</div></div>
+   <div class="card" style="padding:18px"><div class="label">Best performing post</div><div style="color:var(--h);font-weight:600;margin-top:6px">Why working hours should not be stored in UTC</div><div style="color:var(--mut);font-size:14px">Week 6, Timezones · 1,194 impressions</div></div>
   </div>
   <div class="weeks">
    <div><span class="n">WEEK 1</span><span><b>Indexes &amp; performance</b><span class="ar">UUID كـ primary key · index محدش بيستخدمه</span></span><em>DB</em></div>
@@ -208,39 +214,30 @@
   </div>
  </div>
  <div class="vids">
-  <a class="vid" href="https://www.tiktok.com/@mostafamosaad.33/video/7715916729464917269" target="_blank" rel="noopener"><img src="assets/series-db.png" alt="Database &amp; indexes series cover" loading="lazy"><div>Database &amp; indexes<span>8 videos</span></div></a>
-  <a class="vid" href="https://www.tiktok.com/@mostafamosaad.33/video/7715835449582832917" target="_blank" rel="noopener"><img src="assets/series-pat.png" alt="Design patterns series cover" loading="lazy"><div>Design patterns<span>6 videos</span></div></a>
-  <a class="vid" href="https://www.tiktok.com/@mostafamosaad.33/video/7715835979512155393" target="_blank" rel="noopener"><img src="assets/series-git.png" alt="Git from the inside series cover" loading="lazy"><div>Git from the inside<span>1 video</span></div></a>
-  <div class="vid"><img src="assets/series-sec.png" alt="API security series cover" loading="lazy"><div>API security<span>Coming soon</span></div></div>
+  <a class="vid" href="https://www.tiktok.com/@mostafamosaad.33/video/7715916729464917269" target="_blank" rel="noopener"><img src="assets/series-db.webp" alt="Database &amp; indexes series cover" loading="lazy"><div>Database &amp; indexes<span>8 videos</span></div></a>
+  <a class="vid" href="https://www.tiktok.com/@mostafamosaad.33/video/7715835449582832917" target="_blank" rel="noopener"><img src="assets/series-pat.webp" alt="Design patterns series cover" loading="lazy"><div>Design patterns<span>6 videos</span></div></a>
+  <a class="vid" href="https://www.tiktok.com/@mostafamosaad.33/video/7715835979512155393" target="_blank" rel="noopener"><img src="assets/series-git.webp" alt="Git from the inside series cover" loading="lazy"><div>Git from the inside<span>1 video</span></div></a>
+  <div class="vid"><img src="assets/series-sec.webp" alt="API security series cover" loading="lazy"><div>API security<span>Coming soon</span></div></div>
  </div>
  <div style="margin-top:18px"><a class="btn sm" href="https://www.tiktok.com/@mostafamosaad.33" target="_blank" rel="noopener">All videos on TikTok</a></div>
 </div></section>
 
-<section id="skills"><div class="wrap">
- <div class="sh"><div><div class="eyebrow">Skills</div><h2>Toolbox</h2></div></div>
- <div class="sk">
-  <div><h4>Backend</h4><div class="chips"><i>PHP</i><i>Laravel</i><i>Eloquent</i><i>REST APIs</i><i>OOP · SOLID</i><i>Design patterns</i><i>Service layers</i></div></div>
-  <div><h4>Data</h4><div class="chips"><i>MySQL</i><i>MariaDB</i><i>Indexing</i><i>Query optimization</i><i>Transactions</i><i>Data migration</i><i>Redis</i></div></div>
-  <div><h4>Async &amp; real-time</h4><div class="chips"><i>Laravel Queues</i><i>Scheduler</i><i>Reverb</i><i>WebSockets</i><i>FCM</i></div></div>
-  <div><h4>Payments</h4><div class="chips"><i>Stripe</i><i>StoreKit 2</i><i>Google Play Billing</i><i>Webhooks</i></div></div>
-  <div><h4>Quality &amp; delivery</h4><div class="chips"><i>PHPUnit</i><i>Pest</i><i>GitHub Actions</i><i>Docker</i><i>Code review</i></div></div>
-  <div><h4>Ecosystem</h4><div class="chips"><i>Sanctum</i><i>Scout</i><i>Meilisearch</i><i>Filament</i><i>Livewire</i></div></div>
- </div>
- <div style="margin-top:44px;padding-top:28px;border-top:1px solid var(--line)">
-  <div class="label" style="margin-bottom:14px">Other personal projects</div>
+<section id="projects"><div class="wrap">
+ <div class="sh"><div><div class="eyebrow">Personal projects</div><h2>Other personal projects</h2><p class="sub">Built on my own time to practise. The code is public.</p></div></div>
   <div class="hl">
    <div class="card" style="display:block"><div class="row" style="justify-content:space-between"><h3>Digital Wallet</h3><a class="btn sm" href="https://github.com/MostafaMosaad3/digital-wallet" target="_blank" rel="noopener">Code</a></div><p style="color:var(--mut);font-size:14.5px;margin:8px 0 12px">Receives money from banks through signed webhooks and builds the XML to send payments. Each webhook is saved first, then split into chunks that run as a parallel batch. A repeated transaction has no effect.</p><div class="chips"><i>Laravel 12</i><i>HMAC webhooks</i><i>Queue batches</i><i>Idempotency</i><i>ADRs</i></div></div>
    <div class="card" style="display:block"><div class="row" style="justify-content:space-between"><h3>Fresh Cart</h3><a class="btn sm" href="https://github.com/MostafaMosaad3/FreshCart" target="_blank" rel="noopener">Code</a></div><p style="color:var(--mut);font-size:14.5px;margin:8px 0 12px">A multi-vendor marketplace API. It uses the Strategy pattern for COD and Stripe, a Pipeline for checkout pricing and coupons, and database transactions to protect orders and coupon redemption.</p><div class="chips"><i>Sanctum</i><i>Scout</i><i>Meilisearch</i><i>Redis</i><i>PHPUnit</i></div></div>
    <div class="card" style="display:block"><div class="row" style="justify-content:space-between"><h3>Construction Management</h3><a class="btn sm" href="https://github.com/MostafaMosaad3/filament-construction-system" target="_blank" rel="noopener">Code</a></div><p style="color:var(--mut);font-size:14.5px;margin:8px 0 12px">A Filament admin panel for clients, workers, suppliers, expenses and payments. It has role-based access and PDF/Excel reporting across 4 modules.</p><div class="chips"><i>Laravel 12</i><i>Filament v4</i><i>Livewire</i><i>Spatie Permission</i></div></div>
    <div class="card" style="display:block"><div class="row" style="justify-content:space-between"><h3>AI Build Planner</h3><a class="btn sm" href="https://github.com/MostafaMosaad3/stunning-ai-build-planner" target="_blank" rel="noopener">Code</a></div><p style="color:var(--mut);font-size:14.5px;margin:8px 0 12px">Describe what you want to build and Claude streams a build plan live over Server-Sent Events. The prompt-building logic is covered by unit tests.</p><div class="chips"><i>Laravel 12</i><i>Vue 3</i><i>Inertia</i><i>SSE</i><i>Claude API</i></div></div>
   </div>
- </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
  <div class="contact"><div><div class="eyebrow">Contact</div><h2 style="margin-top:8px">Let's talk backend</h2><p class="sub">Open to backend / Laravel roles, in Cairo or remote. BSc in Information Technology, Mansoura University.</p></div>
  <div class="row"><a href="assets/Mostafa_Mosaad_CV.pdf" class="btn view-cv" aria-haspopup="dialog">View CV</a><a class="btn p" href="assets/Mostafa_Mosaad_CV.pdf" download>Download CV</a><a class="btn" href="mailto:mostafamosaad202@gmail.com">Email</a><a class="btn" href="https://linkedin.com/in/mostafamosaad3" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://www.tiktok.com/@mostafamosaad.33" target="_blank" rel="noopener">TikTok</a></div></div>
 </div></section>
+
+</main>
 
 <dialog id="resume" aria-labelledby="cv-title">
  <div class="cv-head">
@@ -255,8 +252,8 @@
   <button type="button" aria-label="Zoom in">+</button>
  </div>
  <div class="cv-pages" tabindex="0" aria-label="CV preview">
-  <img src="assets/cv-1.png" loading="lazy" alt="Mostafa Mosaad CV, page 1 of 2">
-  <img src="assets/cv-2.png" loading="lazy" alt="Mostafa Mosaad CV, page 2 of 2">
+  <img src="assets/cv-1.webp" loading="lazy" alt="Mostafa Mosaad CV, page 1 of 2">
+  <img src="assets/cv-2.webp" loading="lazy" alt="Mostafa Mosaad CV, page 2 of 2">
  </div>
 </dialog>
 <script>
@@ -290,9 +287,11 @@
 <script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tabs button,.panel').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
  b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on')});
 const links=[...document.querySelectorAll('nav ul a')];
 addEventListener('scroll',()=>{let cur='';document.querySelectorAll('section[id]').forEach(s=>{if(scrollY>=s.offsetTop-120)cur=s.id});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='contact';
  links.forEach(l=>l.classList.toggle('act',l.getAttribute('href')==='#'+cur))},{passive:true});
 </script>
 <script src="assets/motion.js" defer></script>

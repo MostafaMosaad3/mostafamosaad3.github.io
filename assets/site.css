@@ -115,7 +115,7 @@ section+section{border-top:1px solid var(--line)}
 .vid div span{display:block;font:11px 'JetBrains Mono',monospace;color:var(--dim)}
 /* skills */
 .sk{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px}
-.sk h4{font:600 12px 'JetBrains Mono',monospace;color:var(--y);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.sk h3{font:600 12px 'JetBrains Mono',monospace;color:var(--y);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
 /* contact */
 .contact{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:40px;border-radius:18px;border:1px solid var(--line2);background:linear-gradient(120deg,color-mix(in srgb,var(--c-p) 8%,transparent),transparent 60%),var(--card)}
 footer{padding:32px 0;text-align:center;color:var(--dim);font:12px 'JetBrains Mono',monospace;border-top:1px solid var(--line)}
@@ -211,7 +211,7 @@ h2 em{font-style:normal;color:var(--y)}
 .weeks div{transition:background .2s}.weeks div:hover{background:var(--card2);box-shadow:inset 3px 0 0 var(--y)}
 .weeks .n{background:var(--ys);border-radius:6px;padding:3px 8px;text-align:center}
 .vid{transition:.25s}.vid:hover{border-color:color-mix(in srgb,var(--c-p) 50%,transparent);transform:translateY(-3px)}
-.sk h4{display:flex;align-items:center;gap:8px}.sk h4:before{content:"";width:6px;height:6px;border-radius:2px;background:var(--y)}
+.sk h3{display:flex;align-items:center;gap:8px}.sk h3:before{content:"";width:6px;height:6px;border-radius:2px;background:var(--y)}
 /* contact */
 .contact{border-color:color-mix(in srgb,var(--c-p) 35%,transparent);background:radial-gradient(circle at 0% 0%,color-mix(in srgb,var(--c-p) 16%,transparent),transparent 55%),var(--card)}
 /* case study pages */

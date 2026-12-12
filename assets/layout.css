@@ -55,7 +55,7 @@ nav .wrap{height:auto;min-height:62px;gap:6px}
 :root{--violet:var(--c-txt);--gold:var(--c-s);--txt:var(--c-txt);--mut:var(--c-mut)}
 .hero,.cs-hero{background:radial-gradient(ellipse at 82% 24%,color-mix(in srgb,var(--c-p) 27.8%,transparent),transparent 58%),linear-gradient(115deg,var(--c-bg),var(--c-sec))}
 .hero h1 em,.cs-hero h1 em{background-image:linear-gradient(105deg,var(--c-p),var(--c-p) 55%,var(--c-p))}
-.eyebrow,.label,.hero .title,.sk h4{color:var(--gold)}
+.eyebrow,.label,.hero .title,.sk h3{color:var(--gold)}
 .eyebrow{margin-bottom:14px;letter-spacing:.13em}
 .eyebrow:after{animation:none}
 .sh h2,.contact h2{color:var(--violet);line-height:1.32}
@@ -64,7 +64,7 @@ nav .wrap{height:auto;min-height:62px;gap:6px}
 .case h3{margin:20px 0 16px}
 .ph h3,.ctx .label,.blk>.label,.meta-grid .label{margin-bottom:10px}
 .facts>div:nth-child(even) b,.hl .card:nth-child(even) .num{color:var(--gold);background:none}
-.sk h4:before{background:var(--violet)}
+.sk h3:before{background:var(--violet)}
 article .fold{background:linear-gradient(110deg,var(--c-card),var(--c-card));transition:border-color .22s,box-shadow .22s,transform .22s}
 article .fold summary{padding-block:22px}
 article .fold summary h2{color:var(--violet);line-height:1.42;align-items:center;font-weight:700;letter-spacing:-.015em}
@@ -112,3 +112,31 @@ html:has(#resume[open]){overflow:hidden}
 .cv-pages img+img{margin-top:12px}
 @media(max-width:1120px){nav ul{gap:12px;font-size:12px}}
 @media(max-width:480px){.cv-actions{gap:5px}.cv-actions .btn.sm,.cv-head .btn.sm{font-size:11px;padding:9px 6px}.cv-head,.cv-tools{padding:9px;gap:7px}.cv-head h2{font-size:14px}.cv-pages{padding:5px}nav .logo{font-size:14px}}
+
+/* ===== recruiter pass: hierarchy, readability, phone navigation ===== */
+.hero p.lead{color:var(--mut)}
+.lead-1{display:block;font-size:20px;line-height:1.5;font-weight:600;color:var(--h);background:none!important;padding:0!important;margin-bottom:12px}
+.note{margin:0 0 14px;color:var(--mut);font-size:14px}
+.repo{padding:16px 0}.repo+.repo{border-top:1px solid var(--line)}
+.repo .rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.repo .rh em{font-style:normal;font-weight:500;font-size:12px;color:var(--mut);margin-left:6px}
+.repo>p{margin:6px 0 10px;font-size:14.5px}
+.tabs button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.reading ol{margin:0 0 18px;padding-left:22px}.reading ol li::marker{color:var(--gold);font-weight:700}
+#projects .hl{align-items:stretch}
+.vids{margin-top:32px}
+@media(min-width:901px){.cs div{grid-template-columns:1fr 1.2fr 1fr}.cs p+p{border-left:1px solid var(--line)}}
+@media(max-width:900px){
+.cs p+p{border-top:1px solid var(--line)}
+}
+@media(max-width:959px){
+nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:0 12px}
+nav ul{display:flex;order:3;flex:0 0 100%;overflow-x:auto;gap:4px;font-size:13px;scrollbar-width:none;margin:4px -6px 0;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+nav ul::-webkit-scrollbar{display:none}
+nav ul a{display:block;padding:10px 6px;white-space:nowrap}
+nav .wrap>.btn{margin-bottom:10px}
+[id]{scroll-margin-top:118px}
+}
+@media(max-width:650px){.lead-1{font-size:18px}}
+@media(min-width:960px) and (max-width:1120px){nav ul{gap:10px}nav .wrap{gap:10px}}
+article .fold summary h2 span{flex:none;white-space:nowrap}

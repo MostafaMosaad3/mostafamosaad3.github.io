@@ -9,11 +9,11 @@ function fold(nodes,title,open=false){
 }
 document.querySelectorAll('.panel .blk').forEach(block=>{
  const label=block.querySelector('.label')
- if(label && !block.querySelector('.chips')) fold([block],label.textContent,false), label.remove()
+ if(label && !block.querySelector('.chips')) fold([block],label.textContent,'open' in block.dataset), label.remove()
 })
 document.querySelectorAll('.hl .card').forEach(card=>{
  const body=[...card.querySelectorAll(':scope > p,:scope > .chips')]
- if(body.length)fold(body,card.closest('#skills')?'Project details':'How I did it')
+ if(body.length)fold(body,card.closest('#projects')?'Project details':'How I did it')
 })
 const weeks=[...document.querySelectorAll('.weeks > div')]
 if(weeks.length>3){
