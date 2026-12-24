@@ -29,13 +29,13 @@ nav ul a:hover:after,nav ul a.act:after{transform:scaleX(1)}
 .hero:before{animation:float 9s ease-in-out infinite alternate}
 @keyframes float{to{transform:translate(-40px,30px) scale(1.1)}}
 /* hero entrance */
-.hero .grid>div:first-child>*,.cs-hero .wrap>*{opacity:0;transform:translateY(18px);animation:rise .8s var(--ease) forwards}
+.hero .grid>div:first-child>*,.cs-hero .wrap>*{transform:translateY(18px);animation:rise .8s var(--ease) forwards}
 .hero .grid>div:first-child>*:nth-child(2),.cs-hero .wrap>*:nth-child(2){animation-delay:.08s}
 .hero .grid>div:first-child>*:nth-child(3),.cs-hero .wrap>*:nth-child(3){animation-delay:.16s}
 .hero .grid>div:first-child>*:nth-child(4),.cs-hero .wrap>*:nth-child(4){animation-delay:.24s}
 .hero .grid>div:first-child>*:nth-child(5),.cs-hero .wrap>*:nth-child(5){animation-delay:.32s}
 .hero .grid>div:first-child>*:nth-child(6){animation-delay:.4s}
-.hero .arch{opacity:0;transform:translateY(18px);animation:rise 1s var(--ease) .3s forwards}
+.hero .arch{transform:translateY(18px);animation:rise 1s var(--ease) .3s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 /* architecture card */
 .arch{transition:transform .4s var(--ease);box-shadow:0 30px 80px -30px color-mix(in srgb,var(--c-p) 28%,transparent),var(--sh)}

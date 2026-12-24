@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/theme.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/roles.css">
 <script defer src="assets/folds.js"></script>
 </head><body>
-<nav><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FBBF24"/><path d="M9 23V9.5L16 17.5L23 9.5V23" fill="none" stroke="#07090D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mostafa <b>Mosaad</b></span></a><a class="btn sm" href="index.html#cases">← All case studies</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="index.html"><svg viewBox="87 127 820 820" aria-hidden="true"><path fill="#FBBF24" d="M133 152 480 470 400 545 250 410V938H133ZM860 133V938H750V385L400 712 342 665V605ZM410 808 655 585V725L622 752 410 942Z"/><path fill="#C98B0F" d="M365 365 480 470 400 545 290 446ZM655 625 750 710V862L622 752 655 725Z"/></svg><span>Mostafa <b>Mosaad</b></span></a><a class="btn sm" href="index.html#cases">← All case studies</a></div></nav>
 
 <header class="cs-hero"><div class="wrap">
  <span class="badge prod">Professional work · Gourmet Egypt · current role</span>
@@ -32,7 +32,7 @@
    <p>Gourmet Egypt is a multi-store food retailer. Its operations platform is used every day by store, warehouse, procurement and delivery teams, and it sits between point-of-sale, e-commerce and the loyalty program. I work on its backend in Laravel.</p>
   </div></details></section>
 
-  <section id="s2"><details class="fold"><summary><h2><span>02</span>The problem</h2></summary><div class="reading">
+  <section id="s2"><details class="fold" open><summary><h2><span>02</span>The problem</h2></summary><div class="reading">
    <ul>
     <li><b>Many copies of the truth.</b> Catalog, pricing and nutrition data lived separately in each channel and were updated by hand.</li>
     <li><b>Paper-style processes.</b> Purchase orders and stock transfers between stores were manual for about 50 procurement, warehouse and store staff.</li>
@@ -40,7 +40,7 @@
    </ul>
   </div></details></section>
 
-  <section id="s3"><details class="fold"><summary><h2><span>03</span>Requirements &amp; constraints</h2></summary><div class="reading">
+  <section id="s3"><details class="fold" open><summary><h2><span>03</span>Requirements &amp; constraints</h2></summary><div class="reading">
    <ul>
     <li>A price changed once must reach POS, e-commerce and loyalty without anyone retyping it.</li>
     <li>Food needs cold-chain tracking while it moves between locations.</li>
@@ -49,7 +49,7 @@
    </ul>
   </div></details></section>
 
-  <section id="s4"><details class="fold"><summary><h2><span>04</span>Initial approach and why it failed</h2></summary><div class="reading">
+  <section id="s4"><details class="fold" open><summary><h2><span>04</span>Initial approach and why it failed</h2></summary><div class="reading">
    <p>Doing slow work inside the HTTP request is the simplest design, and it works while the data is small. As reports grew and more third parties had to be synced, users ended up waiting on a spinner for work they didn't need to see finish.</p>
    <div class="two">
     <div class="callout bad" style="margin:0"><b>Before</b><br>Request → build report / call 3rd party / send notifications → respond (~30s)</div>
@@ -57,7 +57,7 @@
    </div>
   </div></details></section>
 
-  <section id="s5"><details class="fold"><summary><h2><span>05</span>Architecture &amp; implementation</h2></summary><div class="reading">
+  <section id="s5"><details class="fold" open><summary><h2><span>05</span>Architecture &amp; implementation</h2></summary><div class="reading">
    <figure class="fig">
     <svg viewBox="0 0 720 260" font-family="JetBrains Mono, monospace" font-size="12">
      <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--c-mut)"/></marker></defs>
@@ -79,7 +79,7 @@
    </ul>
   </div></details></section>
 
-  <section id="s6"><details class="fold"><summary><h2><span>06</span>Engineering decisions &amp; trade-offs</h2></summary><div class="reading">
+  <section id="s6"><details class="fold" open><summary><h2><span>06</span>Engineering decisions &amp; trade-offs</h2></summary><div class="reading">
    <table class="t">
     <tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr>
     <tr><td>One pricing service</td><td>A single place to change a price means one answer everywhere.</td><td>Every channel depends on it, so it has to be reliable.</td></tr>
@@ -88,11 +88,11 @@
    </table>
   </div></details></section>
 
-  <section id="s7"><details class="fold"><summary><h2><span>07</span>Database design</h2></summary><div class="reading">
+  <section id="s7"><details class="fold" open><summary><h2><span>07</span>Database design</h2></summary><div class="reading">
    <p>Products and prices are stored once and referenced by every channel. Purchase orders and transfers are records with a status, so every document and step can be traced. This page only describes the system at this level of detail because it is my employer's internal system.</p>
   </div></details></section>
 
-  <section id="s8"><details class="fold"><summary><h2><span>08</span>Failure scenarios &amp; edge cases</h2></summary><div class="reading">
+  <section id="s8"><details class="fold" open><summary><h2><span>08</span>Failure scenarios &amp; edge cases</h2></summary><div class="reading">
    <table class="t">
     <tr><th>Scenario</th><th>Handling</th></tr>
     <tr><td>Third-party sync is down</td><td>The job fails on the queue and is retried. The user's request is unaffected.</td></tr>
@@ -101,7 +101,7 @@
    </table>
   </div></details></section>
 
-  <section id="s9"><details class="fold"><summary><h2><span>09</span>Reliability &amp; checks</h2></summary><div class="reading">
+  <section id="s9"><details class="fold" open><summary><h2><span>09</span>Reliability &amp; checks</h2></summary><div class="reading">
    <ul>
     <li><b>Price log:</b> price updates and adjustments are recorded, so a wrong price can be traced.</li>
     <li><b>Cache locks:</b> a repeated request can't call an external endpoint twice at the same time.</li>
@@ -110,7 +110,7 @@
    </ul>
   </div></details></section>
 
-  <section id="s10"><details class="fold"><summary><h2><span>10</span>Results &amp; lessons</h2></summary><div class="reading">
+  <section id="s10"><details class="fold" open><summary><h2><span>10</span>Results &amp; lessons</h2></summary><div class="reading">
    <div class="two">
     <div class="card"><b style="font-size:26px;color:var(--y)">10+</b><p style="color:var(--mut);margin:4px 0 0">Stores on one product and pricing source.</p></div>
     <div class="card"><b style="font-size:26px;color:var(--y)">~50</b><p style="color:var(--mut);margin:4px 0 0">Staff moved off manual purchase and transfer processes.</p></div>

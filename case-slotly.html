@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/theme.css"><link rel="stylesheet" href="assets/layout.css"><link rel="stylesheet" href="assets/roles.css">
 <script defer src="assets/folds.js"></script>
 </head><body>
-<nav><div class="wrap"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FBBF24"/><path d="M9 23V9.5L16 17.5L23 9.5V23" fill="none" stroke="#07090D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mostafa <b>Mosaad</b></span></a><a class="btn sm" href="index.html#cases">← All case studies</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="index.html"><svg viewBox="87 127 820 820" aria-hidden="true"><path fill="#FBBF24" d="M133 152 480 470 400 545 250 410V938H133ZM860 133V938H750V385L400 712 342 665V605ZM410 808 655 585V725L622 752 410 942Z"/><path fill="#C98B0F" d="M365 365 480 470 400 545 290 446ZM655 625 750 710V862L622 752 655 725Z"/></svg><span>Mostafa <b>Mosaad</b></span></a><a class="btn sm" href="index.html#cases">← All case studies</a></div></nav>
 
 <header class="cs-hero"><div class="wrap">
  <span class="badge pers">Personal project · core booking engine built</span>
@@ -29,7 +29,7 @@
  </aside>
  <article>
   <section id="s1"><details class="fold" open><summary><h2><span>01</span>Overview</h2></summary><div class="reading">
-   <p>Businesses (tenants) publish services and staff availability, and customers book and pay for a slot. I wrote the README and the first domain model before the code, so parts of the README describe the plan. This page separates what is built from what is planned.</p>
+   <p>Businesses (tenants) publish services and staff availability, and customers book and pay for a slot. This page separates what is built from what is planned.</p>
    <p><b>Built so far:</b></p>
    <ul>
     <li>Double-booking prevention: the staff row is locked first, in a fixed order, then the overlap check runs. Deadlocks are retried, and the lock behaviour is tested.</li>
@@ -38,15 +38,15 @@
     <li>Signed payment webhooks saved in an inbox and applied once, a transactional outbox, and a refund when payment arrives after the hold expired. The payment provider is a simulated one called FakePay.</li>
     <li>Expiring slot holds with delayed jobs and a sweeper, after-commit confirmation jobs, and reminders that survive reschedules.</li>
    </ul>
-   <p><b>Planned, not built yet:</b> Stripe, working hours with daylight-saving rules, full tenant isolation tests, real-time updates, CI, Docker and deployment.</p>
+   <p><b>Planned, not built yet:</b> Stripe, working hours with daylight-saving rules, full tenant isolation tests, real-time updates, Docker and deployment.</p>
    <div class="callout">This is a personal engineering project, not production work. It has no real customers or payments. My production experience is in the other two case studies.</div>
   </div></details></section>
 
-  <section id="s2"><details class="fold"><summary><h2><span>02</span>The problem</h2></summary><div class="reading">
+  <section id="s2"><details class="fold" open><summary><h2><span>02</span>The problem</h2></summary><div class="reading">
    <p>Two customers open the same calendar and click the same 10:00 slot within a few milliseconds. Both requests check that the slot is free, both see that it is, and both insert a booking. Now two people hold one appointment.</p>
   </div></details></section>
 
-  <section id="s3"><details class="fold"><summary><h2><span>03</span>Requirements &amp; constraints</h2></summary><div class="reading">
+  <section id="s3"><details class="fold" open><summary><h2><span>03</span>Requirements &amp; constraints</h2></summary><div class="reading">
    <ul>
     <li>A staff member can never have two active bookings that overlap, under any concurrency.</li>
     <li>A slot is <b>held</b> for a few minutes while the customer pays, and released if they don't.</li>
@@ -56,7 +56,7 @@
    </ul>
   </div></details></section>
 
-  <section id="s4"><details class="fold"><summary><h2><span>04</span>Initial approach and why it fails</h2></summary><div class="reading">
+  <section id="s4"><details class="fold" open><summary><h2><span>04</span>Initial approach and why it fails</h2></summary><div class="reading">
    <pre class="code"><span class="c">// looks correct, passes every single-user test</span>
 DB::<span class="k">transaction</span>(<span class="k">function</span> () <span class="k">use</span> ($staff, $start, $end) {
     <span class="k">if</span> (Booking::<span class="k">overlapping</span>($staff->id, $start, $end)-><span class="k">exists</span>()) {
@@ -79,7 +79,7 @@ DB::<span class="k">transaction</span>(<span class="k">function</span> () <span 
    <p><b>The second attempt also fails:</b> adding <code>lockForUpdate()</code> to the overlap check only. If no overlapping booking exists yet, there is no booking row to lock. Under InnoDB's default isolation both requests can lock the same empty gap, because gap locks don't block each other. Then each insert waits for the other, and MySQL stops one of them with a deadlock. A test in the repository shows the two gap locks and the blocked insert.</p>
   </div></details></section>
 
-  <section id="s5"><details class="fold"><summary><h2><span>05</span>Architecture &amp; design</h2></summary><div class="reading">
+  <section id="s5"><details class="fold" open><summary><h2><span>05</span>Architecture &amp; design</h2></summary><div class="reading">
    <p>The fix is to lock something that <b>always exists</b>: the staff member's row. <b>Every path that creates a booking must take this same lock before it checks availability</b>, so bookings for one person happen one at a time.</p>
    <ol>
     <li>Start a database transaction.</li>
@@ -116,7 +116,7 @@ DB::<span class="k">transaction</span>(<span class="k">function</span> () <span 
    </figure>
   </div></details></section>
 
-  <section id="s6"><details class="fold"><summary><h2><span>06</span>Engineering decisions &amp; trade-offs</h2></summary><div class="reading">
+  <section id="s6"><details class="fold" open><summary><h2><span>06</span>Engineering decisions &amp; trade-offs</h2></summary><div class="reading">
    <table class="t">
     <tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr>
     <tr><td>Lock the staff row first</td><td>The row always exists, so there is always something to wait on, even for an empty calendar.</td><td>Bookings for the same staff member wait in line, even for different hours.</td></tr>
@@ -127,7 +127,7 @@ DB::<span class="k">transaction</span>(<span class="k">function</span> () <span 
    </table>
   </div></details></section>
 
-  <section id="s7"><details class="fold"><summary><h2><span>07</span>Database design</h2></summary><div class="reading">
+  <section id="s7"><details class="fold" open><summary><h2><span>07</span>Database design</h2></summary><div class="reading">
    <pre class="code"><span class="k">bookings</span>
   tenant_id, staff_id, service_id, customer_id
   starts_at, ends_at             <span class="c">-- UTC</span>
@@ -147,7 +147,7 @@ DB::<span class="k">transaction</span>(<span class="k">function</span> () <span 
    </ul>
   </div></details></section>
 
-  <section id="s8"><details class="fold"><summary><h2><span>08</span>Failure scenarios &amp; edge cases</h2></summary><div class="reading">
+  <section id="s8"><details class="fold" open><summary><h2><span>08</span>Failure scenarios &amp; edge cases</h2></summary><div class="reading">
    <table class="t">
     <tr><th>Scenario</th><th>Design answer</th></tr>
     <tr><td>Two requests, same slot, same millisecond</td><td>The second waits on the staff row, then finds the first booking and is told the slot is taken.</td></tr>
@@ -160,18 +160,18 @@ DB::<span class="k">transaction</span>(<span class="k">function</span> () <span 
    </table>
   </div></details></section>
 
-  <section id="s9"><details class="fold"><summary><h2><span>09</span>Testing strategy</h2></summary><div class="reading">
+  <section id="s9"><details class="fold" open><summary><h2><span>09</span>Testing strategy</h2></summary><div class="reading">
    <ul>
     <li><b>Lock tests:</b> two real database connections show that the second booking waits on the staff row.</li>
     <li><b>Deadlock tests:</b> one test causes a deadlock by locking in opposite orders, another shows that a fixed order avoids it.</li>
     <li><b>Webhook tests:</b> bad signature, duplicate, late and repeated events.</li>
     <li><b>Idempotency tests:</b> repeated key, same key with a different body, and a crash before commit.</li>
     <li><b>Outbox tests:</b> nothing is recorded if the booking rolls back, and failed messages are tried again.</li>
-    <li>The suite uses Pest, with Larastan for static analysis and Pint for code style. CI is not set up yet.</li>
+    <li>The suite uses Pest, with Larastan for static analysis and Pint for code style. GitHub Actions runs all three on every push to <code>master</code>.</li>
    </ul>
   </div></details></section>
 
-  <section id="s10"><details class="fold"><summary><h2><span>10</span>Lessons so far</h2></summary><div class="reading">
+  <section id="s10"><details class="fold" open><summary><h2><span>10</span>Lessons so far</h2></summary><div class="reading">
    <ul>
     <li><b>An <code>if</code> can't protect shared state.</b> A lock or a constraint can.</li>
     <li><b>A transaction is not a lock.</b></li>
